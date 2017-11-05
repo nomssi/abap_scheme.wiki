@@ -84,3 +84,14 @@ Now execute `(primes<= 300)`<br>
   `(< (abs (- (square guess) x)) 0.001))`<br>
 `(define (improve guess x)`<br>
   `(average guess (/ x guess)))`<br>
+
+## ABAP Integration 
+
+### Function Module Call
+`(let (( profiles`<br>
+  `(let ( (f3 (ab-function "BAPI_USER_GET_DETAIL"))  )`<br>
+    `( begin (ab-set f3 "USERNAME" (ab-get ab-sy "UNAME") )`<br>
+              `(f3) (ab-get f3 "PROFILES")  ) )`<br>
+    `) )`<br>
+ `(let ((profile (ab-get profiles 1)) )`<br>
+           `(ab-get profile "BAPIPROF" )  )`<br>
