@@ -14,12 +14,12 @@ This code works directly with the interpreter:
 `              -`<br>
 `              + ) x ))`<br>
 ### Square
-`;; Square`
+`;; Square`<br>
 `(define (square x) (* x x)) `<br>
 `(square 11)`<br>
 => 121<br>
 ### Average
-`;; Average`
+`;; Average`<br>
 `(define (average x y)`<br>
 `  (/ (+ x y) 2))`<br>
 `(average 23 35)`<br>
