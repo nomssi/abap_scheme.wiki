@@ -1,12 +1,31 @@
 # Welcome to the abap_scheme wiki!
 
-## Some sample Scheme code
+## Sample Scheme code
 This code works directly with the interpreter:
 ### Evaluation
 `(+ 1 2)`<br>
 => 3<br>
 `(+ 1 'foo)`<br>
 => Eval: foo is not a number [+]
+### lambda / function definition
+`;; abs`<br>
+`(define (abs x)`<br>
+`        ( (if (< x 0)`<br>
+`              -`<br>
+`              + ) x ))`<br>
+### Reverse List
+`;; reverse list`<br>
+`(define reverse`<br>
+`  (lambda (ls)`<br>
+`    (let rev ((ls ls) (new '()))`<br>
+`      (if (null? ls)`<br>
+`          new`<br>
+`          (rev (cdr ls) (cons (car ls) new)))))) `<br>
+### Constants
+`(define pi 3.1415926535897932384626433832795)`<br>
+`;; alternative definition of pi`<br>
+`(define pi (* 4 (atan 1.0)))`<br>
+
 ### Static Scoping
 `(define x 1)`<br>
 `(define (f x) (g 2))`<br>
@@ -19,25 +38,25 @@ This code works directly with the interpreter:
 `; By Ozan Yigit`<br>
 `;`<br>
 `(define  (interval-list m n)`<br>
-  `(if (> m n)`<br>
-      `'()`<br>
-      `(cons m (interval-list (+ 1 m) n))))`<br>
+`  (if (> m n)`<br>
+`      '()`<br>
+`      (cons m (interval-list (+ 1 m) n))))`<br>
 <br>
 `(define (sieve l)`<br>
-  `(define (remove-multiples n l)`<br>
-    `(if (null? l)`<br>
-	`'()`<br>
-	`(if  (= (modulo (car l) n) 0)      ; division test`<br>
-	     `(remove-multiples n (cdr l))`<br>
-	     `(cons (car l)`<br>
-		   `(remove-multiples n (cdr l))))))`<br>
+`  (define (remove-multiples n l)`<br>
+`    (if (null? l)`<br>
+`	'()`<br>
+`	(if  (= (modulo (car l) n) 0)      ; division test`<br>
+`	     (remove-multiples n (cdr l))`<br>
+`	     (cons (car l)`<br>
+`		   (remove-multiples n (cdr l))))))`<br>
 <br>
-  `(if (null? l)`<br>
-      `'()`<br>
-      `(cons (car l)`<br>
-	    `(sieve (remove-multiples (car l) (cdr l))))))`<br>
+`  (if (null? l)`<br>
+`      '()`<br>
+`      (cons (car l)`<br>
+`	    (sieve (remove-multiples (car l) (cdr l))))))`<br>
 <br>
 `(define (primes<= n)`<br>
-  `(sieve (interval-list 2 n)))`<br>
+`  (sieve (interval-list 2 n)))`<br>
 <br>
 Now execute `(primes<= 300)`<br>
