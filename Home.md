@@ -71,3 +71,16 @@ This code works directly with the interpreter:
 `  (sieve (interval-list 2 n)))`<br>
 <br>
 Now execute `(primes<= 300)`<br>
+### Numerical Approximation
+`;; Square Root `<br>
+`;; https://mitpress.mit.edu/sicp/chapter1/node9.html`<br>
+`(define (sqrt x)`<br>
+  `(sqrt-iter 1.0 x))`<br>
+`(define (sqrt-iter guess x)`<br>
+  `(if (good-enough? guess x)`<br>
+      `guess`<br>
+      `(sqrt-iter (improve guess x) x)))`<br>
+`(define (good-enough? guess x)`<br>
+  `(< (abs (- (square guess) x)) 0.001))`<br>
+`(define (improve guess x)`<br>
+  `(average guess (/ x guess)))`<br>
