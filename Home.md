@@ -13,6 +13,17 @@ This code works directly with the interpreter:
 `        ( (if (< x 0)`<br>
 `              -`<br>
 `              + ) x ))`<br>
+### Square
+`;; Square`
+`(define (square x) (* x x)) `<br>
+`(square 11)`<br>
+=> 121<br>
+### Average
+`;; Average`
+`(define (average x y)`<br>
+`  (/ (+ x y) 2))`<br>
+`(average 23 35)`<br>
+=> 29<br>
 ### Reverse List
 `;; reverse list`<br>
 `(define reverse`<br>
