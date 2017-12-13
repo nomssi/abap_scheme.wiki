@@ -99,5 +99,5 @@ Now execute
 
 ## More Sample Code
 
-## Scheme Sorting Examples
+### Scheme Sorting Examples
 https://cs.gmu.edu/~white/CS363/Scheme/SchemeSamples.html
