@@ -86,8 +86,6 @@ Now execute
     (define (improve guess x)
       (average guess (/ x guess)))
 
-## Games
-
 ### Guess my Number
     ;----------------------------------------------------------
     ;; guess my number between 1 and 100
