@@ -86,6 +86,33 @@ Now execute
     (define (improve guess x)
       (average guess (/ x guess)))
 
+## Games
+
+### Guess my Number
+;----------------------------------------------------------
+;; guess my number between 1 and 100
+ 
+(define *big* 100)
+(define *small* 1)
+ 
+(define (guess) (round (/ (+ *big* *small*) 2)) )
+(define (larger) (set! *small* (+ 1 (guess))) (guess))
+(define (smaller) (set! *big* (- (guess) 1)) (guess))
+ 
+(define (restart) (set! *big* 100) (set! *small* 1) (guess))
+ 
+; my number is 16 - the logic needs 7 steps
+(restart)   ; 51
+(smaller) ; 26
+(smaller) ; 13
+(larger)  ; 20
+(smaller) ; 17
+(smaller) ; 15
+(larger)  ; 16
+ 
+;--------- now your number
+(restart) ; 51
+
 ## ABAP Integration 
 
 ### Function Module Call
