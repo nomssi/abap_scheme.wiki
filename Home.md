@@ -13,6 +13,21 @@ This code works directly with the interpreter:
             ( (if (< x 0)
                   -
                   + ) x ))
+
+### Factorial
+    (define (factorial n)
+      (if (= n 0)
+        1
+        (* n (factorial (- n 1)))))
+
+or
+
+    (define factorial
+      (lambda (n)
+        (if (= n 0)
+            1
+            (* n (factorial (- n 1))))))
+
 ### Square
     ;; Square
     (define (square x) (* x x)) 
