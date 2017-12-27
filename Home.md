@@ -8,7 +8,7 @@ This code works directly with the interpreter:
     (+ 1 'foo)
     => Eval: foo is not a number [+]
 ### Locals
-    (let (variable declarations)
+    (let (declarations)
      ... body.. )
 Example   
 
