@@ -7,6 +7,14 @@ This code works directly with the interpreter:
     => 3
     (+ 1 'foo)
     => Eval: foo is not a number [+]
+### Locals
+    (let (variable declarations)
+     ... body.. )
+Example   
+    (let ((a 5)
+          (b 6))
+      (+ a b))
+    => 11
 ### lambda / function definition
     ;; abs
     (define (abs x)
