@@ -41,3 +41,6 @@ https://github.com/kanaka/mal/blob/master/process/guide.md
         ) )
      (let ((profile (ab-get profiles 1)) )
                 (ab-get profile "BAPIPROF" )  )
+
+## R6RS
+http://www.r6rs.org/
