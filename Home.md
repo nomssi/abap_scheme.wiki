@@ -3,6 +3,9 @@
 ### Scheme Tutorial
 https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
 
+### Make your own LISP
+https://github.com/kanaka/mal/blob/master/process/guide.md
+
 ### Guess my Number
     ;----------------------------------------------------------
     ;; guess my number between 1 and 100
