@@ -4,10 +4,25 @@
 * `nil` is nil.
 
 ### Native Functions
-* `+` add
-* `-` subtract
-* `*` multiply
-* `/` divide
+* `define`
+* `set!`
+* `let`
+* `letrec`
+* `let*`
+* `lambda`
+
+* `begin`
+* `read`
+* `newline`
+* `display`
+
+* `quote`
+
+* `if`
+* `cond`
+* `and`
+* `or`
+* `apply` TO DO
 
 ### List functions
 * `cons` create a pair
@@ -63,6 +78,11 @@
 * `hash-keys`
 
 ### Math
+* `+` add
+* `-` subtract
+* `*` multiply
+* `/` divide
+
 * `abs`
 * `sin`
 * `cos`
