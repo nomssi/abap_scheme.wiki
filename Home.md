@@ -1,5 +1,8 @@
 # Welcome to the abap_scheme wiki!
 
+### Scheme Tutorial
+https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
+
 ### Guess my Number
     ;----------------------------------------------------------
     ;; guess my number between 1 and 100
@@ -35,7 +38,3 @@
         ) )
      (let ((profile (ab-get profiles 1)) )
                 (ab-get profile "BAPIPROF" )  )
-
-
-### Tutorial
-https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
