@@ -138,5 +138,3 @@ Now execute
 
 ### Scheme Sorting Examples
 https://cs.gmu.edu/~white/CS363/Scheme/SchemeSamples.html
-### Tutorial
-https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
