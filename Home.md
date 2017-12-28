@@ -145,7 +145,7 @@ Now execute
                   (f3) (ab-get f3 "PROFILES")  ) )
         ) )
      (let ((profile (ab-get profiles 1)) )
-               `(ab-get profile "BAPIPROF" )  )
+                (ab-get profile "BAPIPROF" )  )
 
 ## More Sample Code
 
