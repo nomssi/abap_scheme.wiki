@@ -4,7 +4,7 @@
 * `nil` is nil.
 
 ### Native Functions
-* `define` (define <variable> <expression>) binds one identifier to an expression. (define (\<variable\> \<formal\>) \<body\>) defines a function
+* `define` (define <variable> <expression>) binds one identifier to an expression. (define (\<func\> \<params\>) \<body\>) defines a function
 * `set!`
 * `let`
 * `letrec`
