@@ -4,36 +4,36 @@
 * `nil` is nil.
 
 ### Native Functions
-* `define`
+* `define` (define <variable> <expression>) binds one identifier to an expression. (define (<variable>> <formal>) <body>) defines a function
 * `set!`
 * `let`
 * `letrec`
 * `let*`
-* `lambda`
+* `lambda` Defines an anonymous function; first input is a list of formal parameters; second is the body to be evaluated
 
-* `begin`
+* `begin` Evaluates all arguments as expressions in turn; a nice way to string a lot of expressions together to be executed
 * `read`
 * `newline`
 * `display`
 
-* `quote`
+* `quote` Returns the argument verbatim, without evaluating it
 
-* `if`
+* `if` Evaluates the first argument. If true, the second argument is evaluated. If not, a third argument is evaluated, otherwise nil (false) is returned
 * `cond`
 * `and`
 * `or`
 * `apply` TO DO
 
 ### List functions
-* `cons` create a pair
-* `car` first element of list
-* `cdr` rest of list
-* `list` create list
+* `cons` Constructs a new list, making the first element the head and the second input (usually a list) the tail (like prepending, almost). If the second input is not a list, a pair is returned
+* `car` returns the first item in a list, or nil given an empty list (or nil)
+* `cdr` returns the tail of a list, which will be a list, or nil, given an empty list (or nil)
+* `list` makes a list out of all given arguments
 
-* `append`  pure/functional append
+* `append`  pure/functional append - Creates a new list by append the last element to the concatenation of all previous lists
 * `append!` unsafe append, faster
 
-* `length` length of list
+* `length` length of given list
 * `reverse` reverse list
 
 * `memq`
@@ -45,11 +45,11 @@
 * `assoc`
 
 ### Predicates
-* `nil?`
-* `null?` same als `nil?`
+* `null?` Tests if the input is nil or not 
+* `nil?` same als `null?` (alias added for compatibility with Common Lisp)
 * `eq?`
 * `eqv?`
-* `equal?`
+* `equal?` Tests if the given arguments are equal (either by symbol or number) or, in the case of a list, whether it is the same list.
 
 ### Type predicates
 * `string?`
