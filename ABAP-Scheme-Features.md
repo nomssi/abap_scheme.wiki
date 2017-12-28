@@ -1,5 +1,7 @@
 ### Special Symbols
-#t is true, #f is false, nil is nil.
+* `#t` is true
+* `#f` is false
+* `nil` is nil.
 
 ### Native Functions
 * `+` add
@@ -8,9 +10,9 @@
 * `/` divide
 
 ### List functions
-* `cons`
-* `car`
-* `cdr`
+* `cons` create a pair
+* `car` first element of list
+* `cdr` rest of list
 * `list` create list
 
 * `append`  pure/functional append
@@ -29,7 +31,7 @@
 
 ### Predicates
 * `nil?`
-* `null?` same als nil?
+* `null?` same als `nil?`
 * `eq?`
 * `eqv?`
 * `equal?`
