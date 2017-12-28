@@ -16,11 +16,6 @@ You must surroud the entire list of declarations with parentheses
           (b 6))
       (+ a b))
     => 11
-#### Functions
-    (let ((f (n)
-          (+ n 10))
-      (f 5))
-    => 15
 
 ### lambda / function definition
     ;; abs
