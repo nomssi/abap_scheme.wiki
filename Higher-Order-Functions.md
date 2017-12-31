@@ -39,20 +39,20 @@
     (fold-left + 0 (list 1 2 3))
     => 6 
     (fold-right / 1 (list 1 2 3))
-    => ?
+    => 1.5
     (fold-left / 1 (list 1 2 3))
-    => ?
+    => 0.1666
     (fold-right list nil (list 1 2 3))
     => ?
     (fold-left list nil (list 1 2 3))
     => ?
 ## Map
-    (define (map f lst)
+    (define (my-map f lst)
       (if (null? lst)
         '()
-        (cons (f (car lst)) (map f (cdr lst)))))
+        (cons (f (car lst)) (my-map f (cdr lst)))))
 
-    (map (lambda (n) (+ n 3)) '(1 2 3 4 5) )
+    (my-map (lambda (n) (+ n 3)) '(1 2 3 4 5) )
     => ( 4 5 6 7 8 )
 ## Apply (WIP)
     (apply + (list 3 4))
