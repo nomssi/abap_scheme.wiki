@@ -4,6 +4,14 @@ This code works directly with the interpreter:
     => 3
     (+ 1 'foo)
     => Eval: foo is not a number [+]
+
+### Symbols / List
+    (define a 1)
+    (define b 2)
+    a
+    => 1
+   (list a b)
+
 ### Locals
     (let (declarations)
      ... body.. )
