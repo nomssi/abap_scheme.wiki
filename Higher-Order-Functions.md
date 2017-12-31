@@ -15,6 +15,10 @@
     (filter (lambda (n) (> n 4))
          '(1 2 3 4 5 7) )
     => ( 5 7 )
+
+    (filter odd? (list 1 2 3 4 5))
+    => ( 1 3 5 ) 
+
 ### Fold Left
     (define (fold-left f init seq)
         (if (null? seq)
@@ -23,8 +27,25 @@
                      (f init (car seq))
                      (cdr seq))))
 
+### Fold Left with accumulator
+    (define (fold-left op initial sequence)
+      (define (iter result rest)
+        (if (null? rest)
+            result
+            (iter (op result (car rest))
+                  (cdr rest))))
+      (iter initial sequence))
+### Tests
     (fold-left + 0 (list 1 2 3))
     => 6 
+    (fold-right / 1 (list 1 2 3))
+    => ?
+    (fold-left / 1 (list 1 2 3))
+    => ?
+    (fold-right list nil (list 1 2 3))
+    => ?
+    (fold-left list nil (list 1 2 3))
+    => ?
 ## Map
     (define (map f lst)
       (if (null? lst)
