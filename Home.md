@@ -2,10 +2,7 @@
 
 ### Introduction to Scheme 
 * Style: http://community.schemewiki.org/?scheme-style
-* Tutorials: 
-1. [SICP](https://mitpress.mit.edu/sicp/)
-2. [HtDP](http://www.htdp.org/2003-09-26/Book/curriculum.html)
-3. [Class](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html)
+* Tutorials: [SICP](https://mitpress.mit.edu/sicp/) / [HtDP](http://www.htdp.org/2003-09-26/Book/curriculum.html) / [UCSC](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html)
 * Make your own LISP: https://github.com/kanaka/mal/blob/master/process/guide.md
 * Specification R6RS: http://www.r6rs.org/
 
