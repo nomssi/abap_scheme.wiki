@@ -54,7 +54,7 @@
 
     (my-map (lambda (n) (+ n 3)) '(1 2 3 4 5) )
     => ( 4 5 6 7 8 )
-## Apply (WIP)
+## Apply
     (apply + (list 3 4))
       ==> 7
 
