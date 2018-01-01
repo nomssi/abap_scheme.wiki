@@ -44,7 +44,9 @@ The result on the expression either `#t` or `#f`.
 #### Optional: Console Interface
 
       INTERFACE lif_port.
-        METHODS write IMPORTING element TYPE REF TO lcl_lisp.
+        METHODS write IMPORTING element TYPE REF TO lcl_lisp
+                      RETURNING VALUE(rv_input) TYPE string.
+
         METHODS read IMPORTING iv_input        TYPE string OPTIONAL
                      RETURNING VALUE(rv_input) TYPE string.
       ENDINTERFACE.
