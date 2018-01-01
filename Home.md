@@ -7,10 +7,26 @@
 * How to make your own: https://github.com/kanaka/mal/blob/master/process/guide.md
 
 ### ABAP Scheme 
+* IDE: run report ZZ_LISP_IDE
 * [Features](https://github.com/nomssi/abap_scheme/wiki/Features)
 * [Sample Code](https://github.com/nomssi/abap_scheme/wiki/Sample-code)
 
-### for ABAP Developer
+### ABAP Integration
+#### Interpreter
+Class `lcl_lisp_interpreter`
+
+* method `eval_repl( code )` throws an exception on errors
+* method `eval_source( code )` catches exception
+
+#### Optional: Console Interface
+Interface `lif_port`
+
+      INTERFACE lif_port.
+        METHODS write IMPORTING element TYPE REF TO lcl_lisp.
+        METHODS read IMPORTING iv_input        TYPE string OPTIONAL
+                     RETURNING VALUE(rv_input) TYPE string.
+      ENDINTERFACE.
+
 #### Function Module Call
     (let (( profiles
       (let ( (f3 (ab-function "BAPI_USER_GET_DETAIL"))  )
