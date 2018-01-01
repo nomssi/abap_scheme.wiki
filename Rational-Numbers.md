@@ -16,9 +16,8 @@
 
     (define (print-rat x)
       (newline)
-      (display (numer x))
-      (display "/")
-      (display (denom x)))
+      (display (begin (numer x) "/" (denom x)))
+
 
 ;;;SECTION 2.1.1
 
