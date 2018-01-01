@@ -1,15 +1,15 @@
 # Welcome to the abap_scheme wiki!
 
-### Scheme 
+### Introduction to Scheme 
 * Style: http://community.schemewiki.org/?scheme-style
 * Tutorial: https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
 * Make your own LISP: https://github.com/kanaka/mal/blob/master/process/guide.md
 * Specification R6RS: http://www.r6rs.org/
 
-### Playground
+### ABAP Scheme 
+* Features
 * Sample Code https://github.com/nomssi/abap_scheme/wiki/Sample-code
-
-### ABAP Integration 
+* ABAP Integration 
 
 #### Function Module Call
     (let (( profiles
