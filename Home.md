@@ -29,7 +29,9 @@ Class `lcl_lisp_interpreter`. To evaluate your Scheme code in a string `code`, u
       ENDINTERFACE.
 
 #### Access to ABAP Fields
-if GS_MDPS is an ABAP structure (cf. [blog](https://blogs.sap.com/2016/02/29/dynamic-if-condition/)). To evaluate the formula `( PLAAB = '02' ) and ( DELKZ = 'BB') and ( LIFNR > '' ) and ( PLUMI = '-')` create the `code` string
+For a [dynamic IF statement](https://blogs.sap.com/2016/02/29/dynamic-if-condition/)
+     `( PLAAB = '02' ) and ( DELKZ = 'BB') and ( LIFNR > '' ) and ( PLUMI = '-')` 
+we concatenate the following Scheme expression in a string variable `code` and evaluate. 
 
     (let 
     ; Define local fields
@@ -38,6 +40,8 @@ if GS_MDPS is an ABAP structure (cf. [blog](https://blogs.sap.com/2016/02/29/dyn
          (LIFNR (ab-data "GS_MDPS-LIFNR" ))
          (PLUMI (ab-data "GS_MDPS-PLUMI" ))
       (and (= PLAAB '02') (= DELKZ 'BB') (> LIFNR '') (= PLUMI '-')) )
+
+The result is string `#t` or `#f`.
 
 #### Function Module Call
     (let (( profiles
