@@ -2,14 +2,18 @@
 
 ### Introduction to Scheme 
 * Style: http://community.schemewiki.org/?scheme-style
-* Tutorial: https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
+* Tutorials: 
+1. [SICP](https://mitpress.mit.edu/sicp/)
+2. HTP 
+3. [Class](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html)
 * Make your own LISP: https://github.com/kanaka/mal/blob/master/process/guide.md
 * Specification R6RS: http://www.r6rs.org/
 
 ### ABAP Scheme 
 * [Features](https://github.com/nomssi/abap_scheme/wiki/Features)
 * [Sample Code](https://github.com/nomssi/abap_scheme/wiki/Sample-code)
-* ABAP Integration 
+
+### for ABAP Developer
 #### Function Module Call
     (let (( profiles
       (let ( (f3 (ab-function "BAPI_USER_GET_DETAIL"))  )
