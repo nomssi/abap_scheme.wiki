@@ -5,6 +5,7 @@
 * Tutorial: https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
 * Make your own LISP: https://github.com/kanaka/mal/blob/master/process/guide.md
 * Example: 
+* Specification R6RS: http://www.r6rs.org/
 
 ### Guess my Number
     ;----------------------------------------------------------
@@ -41,6 +42,3 @@
         ) )
      (let ((profile (ab-get profiles 1)) )
                 (ab-get profile "BAPIPROF" )  )
-
-## R6RS
-http://www.r6rs.org/
