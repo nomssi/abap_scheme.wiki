@@ -13,10 +13,12 @@
 
 ### ABAP Integration
 #### Interpreter
-Class `lcl_lisp_interpreter`
+Class `lcl_lisp_interpreter`. To evaluate your Scheme code in a string `code`, use
 
 * method `eval_repl( code )` throws an exception on errors
 * method `eval_source( code )` catches exception
+
+      DATA(response) = NEW lcl_lisp_interpreter( )->eval_source( code ).
 
 #### Optional: Console Interface
 
@@ -25,6 +27,17 @@ Class `lcl_lisp_interpreter`
         METHODS read IMPORTING iv_input        TYPE string OPTIONAL
                      RETURNING VALUE(rv_input) TYPE string.
       ENDINTERFACE.
+
+#### Access to ABAP Fields
+if GS_MDPS is an ABAP structure (cf. [blog](https://blogs.sap.com/2016/02/29/dynamic-if-condition/)). To evaluate the formula `( PLAAB = '02' ) and ( DELKZ = 'BB') and ( LIFNR > '' ) and ( PLUMI = '-')` create the `code` string
+
+    (let 
+    ; Define local fields
+         (PLAAB (ab-data "GS_MDPS-PLAAB" ))
+         (DELKZ (ab-data "GS_MDPS-DELKZ" ))
+         (LIFNR (ab-data "GS_MDPS-LIFNR" ))
+         (PLUMI (ab-data "GS_MDPS-PLUMI" ))
+      (and (= PLAAB '02') (= DELKZ 'BB') (> LIFNR '') (= PLUMI '-')) )
 
 #### Function Module Call
     (let (( profiles
