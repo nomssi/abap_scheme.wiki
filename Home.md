@@ -12,6 +12,10 @@
 * [Sample Code](https://github.com/nomssi/abap_scheme/wiki/Sample-code)
 
 ### ABAP Integration
+#### Interpreter
+Class `lcl_lisp_interpreter` evaluates your Scheme code in a string `code`, using either method `eval_repl( code )` which throws an exception on errors, or method `eval_source( code )` catches exception:
+
+      DATA(response) = NEW lcl_lisp_interpreter( )->eval_source( code ).
 
 #### Access to ABAP Fields
 For a [dynamic IF statement](https://blogs.sap.com/2016/02/29/dynamic-if-condition/)
@@ -26,15 +30,7 @@ we concatenate the following Scheme expression in a string variable `code` and e
          (PLUMI (ab-data "GS_MDPS-PLUMI" ))
       (and (= PLAAB '02') (= DELKZ 'BB') (> LIFNR '') (= PLUMI '-')) )
 
-#### Interpreter
-Class `lcl_lisp_interpreter` evaluates your Scheme code in a string `code`, using either method
-
-* `eval_repl( code )` throws an exception on errors
-* `eval_source( code )` catches exception
-
-      DATA(response) = NEW lcl_lisp_interpreter( )->eval_source( code ).
-
-The result on the expression above is string `#t` or `#f`.
+The result on the expression either `#t` or `#f`.
 
 #### Function Module Call
     (let (( profiles
