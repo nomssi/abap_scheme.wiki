@@ -12,21 +12,6 @@
 * [Sample Code](https://github.com/nomssi/abap_scheme/wiki/Sample-code)
 
 ### ABAP Integration
-#### Interpreter
-Class `lcl_lisp_interpreter`. To evaluate your Scheme code in a string `code`, use
-
-* method `eval_repl( code )` throws an exception on errors
-* method `eval_source( code )` catches exception
-
-      DATA(response) = NEW lcl_lisp_interpreter( )->eval_source( code ).
-
-#### Optional: Console Interface
-
-      INTERFACE lif_port.
-        METHODS write IMPORTING element TYPE REF TO lcl_lisp.
-        METHODS read IMPORTING iv_input        TYPE string OPTIONAL
-                     RETURNING VALUE(rv_input) TYPE string.
-      ENDINTERFACE.
 
 #### Access to ABAP Fields
 For a [dynamic IF statement](https://blogs.sap.com/2016/02/29/dynamic-if-condition/)
@@ -41,7 +26,15 @@ we concatenate the following Scheme expression in a string variable `code` and e
          (PLUMI (ab-data "GS_MDPS-PLUMI" ))
       (and (= PLAAB '02') (= DELKZ 'BB') (> LIFNR '') (= PLUMI '-')) )
 
-The result is string `#t` or `#f`.
+#### Interpreter
+Class `lcl_lisp_interpreter` evaluates your Scheme code in a string `code`, using either method
+
+* `eval_repl( code )` throws an exception on errors
+* `eval_source( code )` catches exception
+
+      DATA(response) = NEW lcl_lisp_interpreter( )->eval_source( code ).
+
+The result on the expression above is string `#t` or `#f`.
 
 #### Function Module Call
     (let (( profiles
@@ -51,3 +44,11 @@ The result is string `#t` or `#f`.
         ) )
      (let ((profile (ab-get profiles 1)) )
                 (ab-get profile "BAPIPROF" )  )
+
+#### Optional: Console Interface
+
+      INTERFACE lif_port.
+        METHODS write IMPORTING element TYPE REF TO lcl_lisp.
+        METHODS read IMPORTING iv_input        TYPE string OPTIONAL
+                     RETURNING VALUE(rv_input) TYPE string.
+      ENDINTERFACE.
