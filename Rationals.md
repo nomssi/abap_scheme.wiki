@@ -13,8 +13,7 @@ Code form Chapter 2 OF STRUCTURE AND INTERPRETATION OF COMPUTER PROGRAMS (SICP)
     (define denom cdr)
 
     (define (print-rat x)
-        (newline)
-        (display (begin (numer x) "/" (denom x)))
+        (display (list (numer x) "/" (denom x)))
 
     ;;;SECTION 2.1.1
     (define (add-rat x y)
