@@ -1,5 +1,8 @@
 # Welcome to the abap_scheme wiki!
 
+### Scheme Style
+http://community.schemewiki.org/?scheme-style
+
 ### Scheme Tutorial
 https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html
 
