@@ -11,12 +11,14 @@
         (let ((g (gcd n d)))
             (cons (/ n g) (/ d g))))
 
-    (define (numer x) (car x))
-    (define (denom x) (cdr x))
-
+    (define numer car)
+    (define denom cdr)
 
     (define (print-rat x)
-        (display (list (numer x) "/" (denom x)))
+      (newline)
+      (display (numer x))
+      (display "/")
+      (display (denom x)))
 
 ;;;SECTION 2.1.1
 
