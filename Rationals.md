@@ -1,6 +1,7 @@
-; Code form Chapter 2 OF STRUCTURE AND INTERPRETATION OF COMPUTER PROGRAMS (SICP)
+; Code from Chapter 2 OF STRUCTURE AND INTERPRETATION OF COMPUTER PROGRAMS (SICP)
 
 ;; Rational functions
+
     (define (gcd a b)
         (if (= b 0)
             a
@@ -16,6 +17,7 @@
         (display (list (numer x) "/" (denom x)))
 
 ;;;SECTION 2.1.1
+
     (define (add-rat x y)
         (make-rat (+ (* (numer x) (denom y))
                     (* (numer y) (denom x)))
