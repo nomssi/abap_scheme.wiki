@@ -10,8 +10,10 @@
     (define (make-rat n d)
         (let ((g (gcd n d)))
             (cons (/ n g) (/ d g))))
-    (define numer car)
-    (define denom cdr)
+
+    (define (numer x) (car x))
+    (define (denom x) (cdr x))
+
 
     (define (print-rat x)
         (display (list (numer x) "/" (denom x)))
