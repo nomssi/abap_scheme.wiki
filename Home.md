@@ -19,7 +19,6 @@ Class `lcl_lisp_interpreter`
 * method `eval_source( code )` catches exception
 
 #### Optional: Console Interface
-Interface `lif_port`
 
       INTERFACE lif_port.
         METHODS write IMPORTING element TYPE REF TO lcl_lisp.
