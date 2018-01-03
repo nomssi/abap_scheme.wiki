@@ -19,7 +19,7 @@ Code from various sources that works directly with the interpreter:
     => x
     ;; x greater or equal to 5?
     (<= 5 x )
-    => true  
+    => false
     ;; x less or equal to 16?
     (<= x 16 )
     => true
