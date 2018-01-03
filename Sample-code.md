@@ -1,4 +1,4 @@
-This code works directly with the interpreter:
+Code from various sources that works directly with the interpreter:
 ### Evaluation
     (+ 1 2)
     => 3
@@ -13,6 +13,21 @@ This code works directly with the interpreter:
 
     (list a b)
     => ( a b )
+
+### Comparison
+    (define x 3)
+    => x
+    ;; x greater or equal to 5?
+    (<= 5 x )
+    => true  
+    ;; x less or equal to 16?
+    (<= x 16 )
+    => true
+    ;; x between 2 and 16 ?
+    (<= 2 x 16 )
+    => true
+    ;; alternative
+    (and (<= 2 x ) (<= x 16))
 
 ### Locals
     (let (declarations)
