@@ -15,3 +15,4 @@
 ### ABAP Scheme Samples
 * [Sample Code](https://github.com/nomssi/abap_scheme/wiki/Sample-code)
 * [Rational Numbers](https://github.com/nomssi/abap_scheme/wiki/Rational-Numbers)
+* [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Higher-Order-Functions)
