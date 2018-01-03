@@ -1,10 +1,10 @@
 ### Special Symbols
+* `#f` is **false**, everything else is true in an expression
 * `#t` is true
-* `#f` is false
-* `nil` is nil.
+* `nil` is nil, use the empty list **`'()`** in an expression.
 
 ### Native Functions
-* `define` (define <variable> <expression>) binds one identifier to an expression. (define (\<func\> \<params\>) \<body\>) defines a function
+* `define` (define <variable> <expression>) binds one identifier to an expression. `(define (\<func\> \<params\>) \<body\>)` defines a function
 * `set!`
 * `let`
 * `letrec`
@@ -35,6 +35,9 @@
 
 * `length` length of given list
 * `reverse` reverse list
+* `make-list`
+* `list-tail`
+* `list-ref`
 
 * `memq`
 * `memv` 
@@ -57,11 +60,11 @@
 * `number?`
 * `integer?`
 * `list?`
+* `pair?`
 * `procedure?`
 * `symbol?`
 
 * `alist?` TO DO
-* `type` TO DO
 
 ### Comparison
 * `>`
@@ -76,6 +79,10 @@
 * `hash-insert`
 * `hash-remove`
 * `hash-keys`
+
+
+### Strings
+* `number->string`
 
 ### Math
 * `+` add
@@ -110,6 +117,8 @@
 * `modulo`
 * `quotient`
 * `random`
+* `max`
+* `min`
 
 ### Math Predicates
 * `zero?`
