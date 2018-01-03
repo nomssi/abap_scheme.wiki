@@ -10,7 +10,9 @@ This code works directly with the interpreter:
     (define b 2)
     a
     => 1
-   (list a b)
+
+    (list a b)
+    => ( a b )
 
 ### Locals
     (let (declarations)
