@@ -214,3 +214,6 @@ Now call `(checkbook)`
 
 ### Scheme Sorting Examples
 https://cs.gmu.edu/~white/CS363/Scheme/SchemeSamples.html
+
+### Scheme Test Suite
+https://github.com/hmgle/yascm/blob/master/tests/tests.scm
