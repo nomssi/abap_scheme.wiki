@@ -3,8 +3,8 @@
 ### Introduction to Scheme 
 * Style: http://community.schemewiki.org/?scheme-style
 * Tutorials: [SICP](https://mitpress.mit.edu/sicp/) / [HtDP](http://www.htdp.org/2003-09-26/Book/curriculum.html) / [UCSC](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html)
-* Specification R6RS: http://www.r6rs.org/
-* How to make your own: https://github.com/kanaka/mal/blob/master/process/guide.md
+* Specification [R6RS](http://www.r6rs.org/) [R7RS](http://www.r7rs.org/)
+* Make your LISP: https://github.com/kanaka/mal/blob/master/process/guide.md
 
 ### ABAP Scheme Features
 
