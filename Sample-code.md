@@ -15,7 +15,7 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
     (+ 1 'foo)
     => Eval: foo is not a number [+]
 
-   ; infix notation is (60 * 9 / 5) + 32, prefix notation is:
+    ; infix notation is (60 * 9 / 5) + 32
     (+ (* (/ 9 5) 60) 32)
     => 140.0
     
@@ -26,12 +26,19 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
     (+ 3 (* 4 5))
     => 23
 
+#### Boolean
+In logical expressions, everything except `#f` is true
+
+    #f is false
+    #t is true
+
 ### Symbols / List
     (define a 1)
     (define b 2)
     a
     => 1
 
+### List
     (list a b)
     => ( a b )
 
@@ -40,13 +47,13 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
     => x
     ;; x greater or equal to 5?
     (<= 5 x )
-    => false
+    => #f
     ;; x less or equal to 16?
     (<= x 16 )
-    => true
+    => #t
     ;; x between 2 and 16 ?
     (<= 2 x 16 )
-    => true
+    => #t
     ;; alternative
     (and (<= 2 x ) (<= x 16))
 
@@ -67,6 +74,7 @@ surround the entire list of declarations with parentheses
     => ( 5 2 )
 
 #### Nested declarations with dependencies
+
     (let ((x 2))
      (let ((x 3) (y x))
       y)
