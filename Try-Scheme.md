@@ -312,6 +312,14 @@ Entering zero (0) causes the procedure to terminate and print the final balance.
       (transaction (prompt-read IB)))))
 
 Now call `(checkbook)`
+#### Self replicating program
+A [Quine](http://www.nyx.net/~gthompso/quine.htm)
+
+    ((lambda (x)
+       (list x (list (quote quote) x)))
+       (quote (lambda (x)
+               (list x (list (quote quote) x)))))
+
 ### More Sample Code
 
 #### Scheme Sorting Examples
