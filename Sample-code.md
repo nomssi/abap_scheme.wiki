@@ -1,6 +1,28 @@
 Code from various sources that works directly with the interpreter:
 
 ### Data Types
+#### Symbols
+like global field-symbols in ABAP
+
+    (define pi 3.1415926535897932384626433832795)
+    ;; alternative definition of pi: (define pi (* 4 (atan 1.0)))
+
+    (define a 1)
+    (define b 2)
+
+Evaluate a symbol
+    a
+    => 1
+    x
+    => Eval: Symbol x is unbound
+
+No restrictions on symbol's name
+
+   (define ! not)
+   => !
+   (! #f)
+   => #t
+
 #### String
 A string is a group of characters enclosed in double quotation marks.
 
@@ -33,21 +55,11 @@ In logical expressions, everything except `#f` is true
     #f is false
     #t is true
 
-### Symbols
-like global field-symbols in ABAP
-
-    (define a 1)
-    (define b 2)
-    a
-    => 1
-    x
-    => Eval: Symbol x is unbound
-
-### List
+#### List
     (list a b)
     => ( a b )
 
-### Comparison
+#### Comparison
     (define x 3)
     => x
     ;; x greater or equal to 5?
@@ -98,13 +110,45 @@ surround the entire list of declarations with parentheses
     => 7
 
 ### lambda / function definition
+    ;; Functions
+    ;; (define (function_name arguments)
+    ;;           ... function body ... )
+    ;; ... body ... )
+    (define (f n)
+              (+ n 10) )
+      (f 5)
+
+    ;; the quote function - the argument is NOT evaluated
+    ;; it is kept as a LIST of argument
+    (quote (+ 3 (* 4 5)) )
+    => (+ 3 (* 4 5))
+
+    ;; the single quotation mark = quote function
+    '(+ 3 (* 4 5))
+     => (+ 3 (* 4 5))
+
+#### Absolute value 
     ;; abs
     (define (abs x)
             ( (if (< x 0)
                   -
                   + ) x ))
 
-### Factorial
+### Static Scoping
+    (define x 1)
+    (define (f x) (g 2))
+    (define (g y) (+ x y))
+    (f 5)
+    => 3 ; not 7
+
+### Static Scoping
+    (define x 1)
+    (define (f x) (g 2))
+    (define (g y) (+ x y))
+    (f 5)
+    => 3 ; not 7
+
+#### Factorial
     (define (factorial n)
       (if (= n 0)
         1
@@ -118,18 +162,27 @@ or
             1
             (* n (factorial (- n 1))))))
 
-### Square
+#### Square
     ;; Square
     (define (square x) (* x x)) 
     (square 11)
     => 121
-### Average
+#### Average
     ;; Average
     (define (average x y)
       (/ (+ x y) 2))
     (average 23 35)
     => 29
-### Reverse List
+
+#### Internal definitions
+
+    (let ((x 5)) 
+      (define foo (lambda (y) (bar x y)))
+      (define bar (lambda (a b) (+ (* a b) a)))
+       (foo (+ x 3)))
+    => 45
+
+#### Reverse List
     ;; reverse list
     (define reverse
       (lambda (ls)
@@ -137,25 +190,8 @@ or
           (if (null? ls)
               new
               (rev (cdr ls) (cons (car ls) new))))))
-### Constants
-    (define pi 3.1415926535897932384626433832795)
-    ;; alternative definition of pi
-    (define pi (* 4 (atan 1.0)))
 
-### Static Scoping
-    (define x 1)
-    (define (f x) (g 2))
-    (define (g y) (+ x y))
-    (f 5)
-    => 3 ; not 7
-
-### Internal definitions
-
-    (let ((x 5)) 
-      (define foo (lambda (y) (bar x y)))
-      (define bar (lambda (a b) (+ (* a b) a)))
-       (foo (+ x 3)))
-    => 45
+### Sample Code
 ### Primes
     ;
     ; primes
@@ -276,10 +312,10 @@ Entering zero (0) causes the procedure to terminate and print the final balance.
       (transaction (prompt-read IB)))))
 
 Now call `(checkbook)`
-## More Sample Code
+### More Sample Code
 
-### Scheme Sorting Examples
+#### Scheme Sorting Examples
 https://cs.gmu.edu/~white/CS363/Scheme/SchemeSamples.html
 
-### Scheme Test Suite
+#### Scheme Test Suite
 https://github.com/hmgle/yascm/blob/master/tests/tests.scm
