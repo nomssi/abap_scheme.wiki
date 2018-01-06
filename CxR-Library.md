@@ -6,9 +6,9 @@ The (scheme cxr) library exports twenty-four procedures which are the compositio
 
 The procedures `car` and `cdr` themselves and the four twolevel compositions are included in the base library. 
 
-    (caar x)   ->     (car (car x))
-    (cadr x)   ->     (car (cdr x))
-    (cdar x)   ->     (cdr (car x))
+    (caar x)   ->    (car (car x))
+    (cadr x)   ->    (car (cdr x))
+    (cdar x)   ->    (cdr (car x))
     (cddr x)   ->    (cdr (cdr x))
 
 ### Source Code
