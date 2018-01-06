@@ -23,7 +23,9 @@
 * `cond`
 * `and`
 * `or`
-* `apply` TO DO
+* `apply`
+* `map` (WiP)
+* `for-each` (WiP)
 
 ### List functions
 * `cons` Constructs a new list, making the first element the head and the second input (usually a list) the tail (like prepending, almost). If the second input is not a list, a pair is returned
