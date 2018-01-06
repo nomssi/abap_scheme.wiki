@@ -1,9 +1,30 @@
 Code from various sources that works directly with the interpreter:
-### Evaluation
+
+### Data Types
+#### String
+A string is a group of characters enclosed in double quotation marks.
+
+    ;; valid string: "I am a string"
+    (display "Hello World")
+    => Hello World
+#### Numbers
+LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
+
     (+ 1 2)
     => 3
     (+ 1 'foo)
     => Eval: foo is not a number [+]
+
+   ; infix notation is (60 * 9 / 5) + 32, prefix notation is:
+    (+ (* (/ 9 5) 60) 32)
+    => 140.0
+    
+    ; infix 2 * cos( 0 ) * ( 4 + 6 )
+    (* 2 (cos 0) (+ 4 6))
+    => 20
+
+    (+ 3 (* 4 5))
+    => 23
 
 ### Symbols / List
     (define a 1)
@@ -32,12 +53,35 @@ Code from various sources that works directly with the interpreter:
 ### Locals
     (let (declarations)
      ... body.. )
-You must surroud the entire list of declarations with parentheses
+surround the entire list of declarations with parentheses
 ####  Variables
     (let ((a 5)
           (b 6))
       (+ a b))
     => 11
+
+    (let ((x 5))
+        (let ((x 2)
+              (y x))
+          (list y x)))
+    => ( 5 2 )
+
+#### Nested declarations with dependencies
+    (let ((x 2))
+     (let ((x 3) (y x))
+      y)
+    => 2
+
+`let*` evaluates in sequence, referencing previously defined local variables
+    (let ((x 2))
+     (let* ((x 3) (y x))
+      y)
+    => 3
+
+    (let* ((a 5)
+           (b (+ a 2)))
+      b)
+    => 7
 
 ### lambda / function definition
     ;; abs
@@ -167,6 +211,14 @@ Now execute
     (restart) ; 51
 
 ### Sample IO
+IO test © 1996 by A. Aaby
+
+The purpose of the following function is to help balance a checkbook. 
+The function prompts the user for an initial balance. Then it enters the loop in which it 
+requests a number from the user, subtracts it from the current balance, and keeps track 
+of the new balance. Deposits are entered by inputting a negative number. 
+Entering zero (0) causes the procedure to terminate and print the final balance.
+
 
     (define checkbook (lambda ()
     
