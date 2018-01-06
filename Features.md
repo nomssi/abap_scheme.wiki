@@ -51,6 +51,12 @@
 * `assv`
 * `assoc`
 
+### Vectors
+* `make-vector`
+* `vector`
+* `vector-ref`
+* `vector-set!`
+
 ### Predicates
 * `null?` Tests if the input is nil or not 
 * `nil?` same als `null?` (alias added for compatibility with Common Lisp)
@@ -64,6 +70,7 @@
 * `number?`
 * `integer?`
 * `list?`
+* `vector?`
 * `pair?`
 * `procedure?`
 * `symbol?`
