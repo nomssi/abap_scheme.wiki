@@ -18,10 +18,10 @@ Evaluate a symbol
 
 No restrictions on symbol's name
 
-   (define ! not)
-   => !
-   (! #f)
-   => #t
+    (define ! not)
+    => !
+    (! #f)
+    => #t
 
 #### String
 A string is a group of characters enclosed in double quotation marks.
