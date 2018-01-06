@@ -7,6 +7,7 @@ A string is a group of characters enclosed in double quotation marks.
     ;; valid string: "I am a string"
     (display "Hello World")
     => Hello World
+
 #### Numbers
 LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
 
@@ -32,11 +33,15 @@ In logical expressions, everything except `#f` is true
     #f is false
     #t is true
 
-### Symbols / List
+### Symbols
+like global field-symbols in ABAP
+
     (define a 1)
     (define b 2)
     a
     => 1
+    x
+    => Eval: Symbol x is unbound
 
 ### List
     (list a b)
@@ -80,7 +85,7 @@ surround the entire list of declarations with parentheses
       y)
     => 2
 
-`let*` evaluates in sequence, referencing previously defined local variables
+`let*` binds in sequence, referencing previously bound local variables
 
     (let ((x 2))
      (let* ((x 3) (y x))
