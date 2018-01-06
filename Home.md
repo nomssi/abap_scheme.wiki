@@ -7,7 +7,7 @@
 * The workbench (report ZZ_LISP_IDE) makes it easy to try sample code in REPL mode
 
 ### Scheme Sample Code
-* [Try ABAP Scheme](https://github.com/nomssi/abap_scheme/wiki/Try-ABAP-Scheme)
+* [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Try-Scheme)
 * [Rational Numbers](https://github.com/nomssi/abap_scheme/wiki/Rational-Numbers)
 * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Higher-Order-Functions)
 
