@@ -69,3 +69,6 @@
     (fib 3) = (fib 2) + (fib 1) = (fib 1) + (fib 0) + 1 = 1 + 0 + 1 => 2
 
     (fib 35) time out
+
+## Y Combinator
+http://www.ece.uc.edu/~franco/C511/html/Scheme/ycomb.html
