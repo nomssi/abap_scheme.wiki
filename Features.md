@@ -23,6 +23,7 @@
 * `cond`
 * `and`
 * `or`
+* `not`
 * `apply`
 * `map` (WiP)
 * `for-each` (WiP)
