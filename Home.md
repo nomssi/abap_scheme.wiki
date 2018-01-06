@@ -6,8 +6,8 @@
 * can be called from ABAP code e.g. for an formula evaluation
 * The workbench (report ZZ_LISP_IDE) makes it easy to try sample code in REPL mode
 
-### ABAP Scheme Samples
-* [Sample Code](https://github.com/nomssi/abap_scheme/wiki/Sample-code)
+### Scheme Sample Code
+* [Teach Yourself](https://github.com/nomssi/abap_scheme/wiki/Teach-Yourself)
 * [Rational Numbers](https://github.com/nomssi/abap_scheme/wiki/Rational-Numbers)
 * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Higher-Order-Functions)
 
