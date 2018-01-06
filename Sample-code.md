@@ -81,6 +81,7 @@ surround the entire list of declarations with parentheses
     => 2
 
 `let*` evaluates in sequence, referencing previously defined local variables
+
     (let ((x 2))
      (let* ((x 3) (y x))
       y)
