@@ -7,8 +7,9 @@
 * `define` (define <variable> <expression>) binds one identifier to an expression. `(define (\<func\> \<params\>) \<body\>)` defines a function
 * `set!`
 * `let`
-* `letrec`
 * `let*`
+* `letrec`
+* `letrec*`
 * `lambda` Defines an anonymous function; first input is a list of formal parameters; second is the body to be evaluated
 
 * `begin` Evaluates all arguments as expressions in turn; a nice way to string a lot of expressions together to be executed
