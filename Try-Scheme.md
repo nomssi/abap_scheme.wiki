@@ -145,13 +145,6 @@ surround the entire list of declarations with parentheses
     (f 5)
     => 3 ; not 7
 
-### Static Scoping
-    (define x 1)
-    (define (f x) (g 2))
-    (define (g y) (+ x y))
-    (f 5)
-    => 3 ; not 7
-
 #### Factorial
     (define (factorial n)
       (if (= n 0)
