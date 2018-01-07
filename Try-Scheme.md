@@ -59,6 +59,10 @@ In logical expressions, everything except `#f` is true
     (list a b)
     => ( a b )
 
+#### Vector
+    (vector 'a 'b)
+    => #( a b )
+
 #### Comparison
     (define x 3)
     => x
