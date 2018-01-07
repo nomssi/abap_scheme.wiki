@@ -1,6 +1,12 @@
 Code from various sources that works directly with the interpreter:
 
 ### Data Types
+#### Boolean
+In logical expressions, everything except `#f` is true
+
+    #f is false
+    #t is true
+
 #### Symbols
 like global field-symbols in ABAP
 
@@ -48,12 +54,6 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
 
     (+ 3 (* 4 5))
     => 23
-
-#### Boolean
-In logical expressions, everything except `#f` is true
-
-    #f is false
-    #t is true
 
 #### List
     (list a b)
