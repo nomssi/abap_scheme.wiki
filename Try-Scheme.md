@@ -317,6 +317,8 @@ A [Quine](http://www.nyx.net/~gthompso/quine.htm)
        (quote (lambda (x)
                (list x (list (quote quote) x)))))
 
+More Examples from https://github.com/hmgle/yascm
+
 ### More Sample Code
 
 #### Scheme Sorting Examples
