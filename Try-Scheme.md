@@ -59,6 +59,26 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
     (list a b)
     => ( a b )
 
+Examples from the Racket Guide:
+
+    (length (list "hop" "skip" "jump"))        ; count the elements
+    ==> 3
+
+    (list-ref (list "hop" "skip" "jump") 0)    ; extract by position
+    ==> "hop"
+
+    (list-ref (list "hop" "skip" "jump") 1)
+    ==> "skip"
+
+    (append (list "hop" "skip") (list "jump")) ; combine lists
+    ==> ("hop" "skip" "jump")
+
+    (reverse (list "hop" "skip" "jump"))       ; reverse order
+    ==> '("jump" "skip" "hop")
+
+    (member "fall" (list "hop" "skip" "jump")) ; check for an element
+    ==> #f
+
 #### Vector
     (vector 'a 'b)
     => #( a b )
