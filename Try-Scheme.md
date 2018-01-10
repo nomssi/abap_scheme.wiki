@@ -101,7 +101,7 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
 ### Locals
     (let (declarations)
      ... body.. )
-surround the entire list of declarations with parentheses
+surround the entire list of declarations with matching parentheses or brackets
 ####  Variables
     (let ((a 5)
           (b 6))
