@@ -12,7 +12,7 @@
 * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Higher-Order-Functions)
 
 ### Introduction to Scheme 
-* Tutorials: [TYSF](http://ds26gte.github.io/tyscheme/index-Z-H-1.html) / [SICP](https://mitpress.mit.edu/sicp/) / [HtDP](http://www.htdp.org/2003-09-26/Book/curriculum.html) / [UCSC](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html)
+* Tutorials: [TYSF](http://ds26gte.github.io/tyscheme/index-Z-H-1.html) | [SICP](https://mitpress.mit.edu/sicp/) | [HtDP](http://www.htdp.org/2003-09-26/Book/curriculum.html) | [UCSC](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html) | [YAST](http://www.shido.info/lisp/idx_scm_e.html)
 * Style: http://community.schemewiki.org/?scheme-style
 * Specification [R6RS](http://www.r6rs.org/) [R7RS](http://www.r7rs.org/)
 * Make your LISP: https://github.com/kanaka/mal/blob/master/process/guide.md
