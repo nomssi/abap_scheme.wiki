@@ -33,8 +33,11 @@ values, the values of the last expression are returned. If there are no expressi
 * `unless`
 * `when`
 * `apply`
-* `map`
-* `for-each`
+* `(map proc list1 list2 ... )` It is an error if `proc` does not accept as many arguments as there are lists and return a single value.
+The `map` procedure applies `proc` element-wise to the elements of the lists and returns a list of the results, in order. If more than one list is given and not all lists have the same length, map terminates when the shortest list runs out. 
+* `(for-each proc list1 list2 ... )` It is an error if `proc` does not accept as many arguments as there
+are lists.
+The arguments to `for-each` are like the arguments to `map`, but `for-each` calls `proc` for its side effects rather than for its values. Unlike `map`, `for-each` is guaranteed to call `proc` on the elements of the lists in order from the first element(s) to the last, and the value returned by `for-each` is unspecified. If more than one list is given and not all lists have the same length, `for-each` terminates when the shortest list runs out. 
 
 ### List functions
 * `cons` Constructs a new list, making the first element the head and the second input (usually a list) the tail (like prepending, almost). If the second input is not a list, a pair is returned
