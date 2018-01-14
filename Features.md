@@ -5,11 +5,11 @@
 
 ### Native Functions
 * `define` (define <variable> <expression>) binds one identifier to an expression. `(define (\<func\> \<params\>) \<body\>)` defines a function
-* `set!`
-* `let`
-* `let*`
-* `letrec`
-* `letrec*`
+* `(set! <variable> <expression>)` assigment. `<Expression>` is evaluated, and the resulting value is stored in the location to which `<variable>` is bound. It is an error if `<variable>` is not bound either in some region
+enclosing the `set!` expression or else globally. The result of the `set!` expression is unspecified.
+* `(let <bindings> <body>)` The binding constructs `let`, `let*`, `letrec`, `letrec*` give Scheme a block structure. The syntax is identical, but they differ in the regions they establish for their variable bindings. In a `let` expression, the initial values are computed before any of the variables become bound; 
+* in a `let*` expression, the bindings and evaluations are performed sequentially; 
+* in `letrec` and `letrec*` expressions, all bindings are in effect while their initial values are being computed, thus allowing mutually recursive definitions.
 * `lambda` Defines an anonymous function; first input is a list of formal parameters; second is the body to be evaluated
 
 * `begin` Evaluates all arguments as expressions in turn; a nice way to string a lot of expressions together to be executed
