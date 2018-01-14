@@ -12,7 +12,7 @@ enclosing the `set!` expression or else globally. The result of the `set!` expre
 * in `letrec` and `letrec*` expressions, all bindings are in effect while their initial values are being computed, thus allowing mutually recursive definitions.
 * `lambda` Defines an anonymous function; first input is a list of formal parameters; second is the body to be evaluated
 
-* `begin` Evaluates all arguments as expressions in turn; a nice way to string a lot of expressions together to be executed
+* `begin` is a sequencing construct: evaluates all arguments as expressions from left to right, and the value of the last expressio is returnd; a nice way to string a lot of expressions together to be executed
 * `read`
 * `newline`
 * `display`
@@ -22,9 +22,13 @@ enclosing the `set!` expression or else globally. The result of the `set!` expre
 * `quasiquote` (WiP)
 
 * `if` Evaluates the first argument. If true, the second argument is evaluated. If not, a third argument is evaluated, otherwise nil (false) is returned
-* `cond`
-* `and`
-* `or`
+* `(cond <clause1> <clause2> . . . )` The last `<clause>` can be an **else clause**, `(else <expression1> <expression2> ... )`.
+* `(and <test1> ... )`  The `<test>` expressions are evaluated from left to right, and if any expression evaluates to `#f` then `#f` is returned. Any remaining expressions are not evaluated. If all the expressions evaluate to true
+values, the values of the last expression are returned. If there are no expressions, then `#t` is returned.
+
+* `(or <test1> ... )`  The `<test>` expressions are evaluated from left to right, and the value of the first expression that evaluates to a true value is returned. Any remaining expressions are not evaluated. If all expressions evaluate to #f or if there are no expressions, then #f is returned.
+
+
 * `not`
 * `unless`
 * `when`
