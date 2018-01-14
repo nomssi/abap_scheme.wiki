@@ -1,4 +1,4 @@
-From the _Revised Report on the Algorithmic Language Scheme_
+Adapted from the _Revised Report on the Algorithmic Language Scheme_
 
 > Scheme is a statically scoped and properly tail recursive dialect of the Lisp programming language invented by Guy Lewis Steele Jr. and Gerald Jay Sussman. It was designed to have exceptionally clear and simple semantics and few different ways to form expressions.
 
