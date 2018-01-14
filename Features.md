@@ -16,22 +16,32 @@
 * `read`
 * `newline`
 * `display`
+* `write` (WiP)
 
 * `quote` Returns the argument verbatim, without evaluating it
+* `quasiquote` (WiP)
 
 * `if` Evaluates the first argument. If true, the second argument is evaluated. If not, a third argument is evaluated, otherwise nil (false) is returned
 * `cond`
 * `and`
 * `or`
 * `not`
+* `unless`
+* `when`
 * `apply`
-* `map` (WiP)
-* `for-each` (WiP)
+* `map`
+* `for-each`
 
 ### List functions
 * `cons` Constructs a new list, making the first element the head and the second input (usually a list) the tail (like prepending, almost). If the second input is not a list, a pair is returned
 * `car` returns the first item in a list, or nil given an empty list (or nil)
 * `cdr` returns the tail of a list, which will be a list, or nil, given an empty list (or nil)
+* `caar`
+* `cadr`
+* `cdar`
+* `cddr`
+* `set-car!`
+* `set-cdr!`
 * `list` makes a list out of all given arguments
 
 * `append`  pure/functional append - Creates a new list by append the last element to the concatenation of all previous lists
@@ -39,23 +49,27 @@
 
 * `length` length of given list
 * `reverse` reverse list
-* `make-list`
-* `list-tail`
-* `list-ref`
+* `(make-list m)` returns a list of length n and every atom is an empty list
+* `(list-tail list k)` returns the subchain of list obtained by omitting the first k elements
+* `(list-ref list k)` returns the kth element of list.
+* `(list->vector list)` returns a newly created vector initialized to the elements of the list list. Order is preserved.
 
-* `memq`
-* `memv` 
-* `member`
+* `(memq obj list)`  return the first sublist of list whose `car` is `obj`, where the sublists of list are the non-empty lists returned by `(list-tail list k)` for k less than the length of list. If obj does not occur in list, then #f (not the empty list) is returned. `memq` uses `eq?` to compare obj with the elements of list
+* `memv`  uses `eqv?` to compare obj with the elements of list
+* `member` uses `equal?` to compare obj with the elements of list
 
-* `assq`
+* `( assq obj alist)` association list (`alist`) must be a list of pairs: Find the first pair in alist whose `car` field is `obj`, and returns that pair. If no pair in `alist` has `obj` as its `car`, then `#f` (not the empty list) is returned. `assq` uses `eq?` to compare `obj` with the `car` fields of the pairs in `alist`, while
+`assv` uses `eqv?` and `assoc` uses `equal?`
 * `assv`
 * `assoc`
 
 ### Vectors
 * `make-vector`
 * `vector`
-* `vector-ref`
-* `vector-set!`
+* `vector-length`
+* `(vector-ref vector k)`
+* `(vector-set! vector k obj)`
+* `(vector->list vector start end)`  returns a newly allocated list of the objects contained in the elements of vector between start and end. Order is preserved. `Start` (inclusive) and `End` (exclusive) are optional
 
 ### Predicates
 * `null?` Tests if the input is nil or not 
@@ -74,8 +88,11 @@
 * `pair?`
 * `procedure?`
 * `symbol?`
+* `boolean?`
+* `boolean=?` accepts a list as argument
+* `vector?`
 
-* `alist?` TO DO
+* `alist?`
 
 ### Comparison
 * `>`
@@ -85,10 +102,10 @@
 * `=`
 
 ### Hash related
-* `make-hash`
-* `hash-get`
-* `hash-insert`
-* `hash-remove`
+* `make-hash` Create a hash
+* `hash-get` Get an element from a hash
+* `hash-insert` Insert an element into a hash
+* `hash-remove` Remove an element from a hash
 * `hash-keys`
 
 
@@ -132,6 +149,7 @@
 * `min`
 
 ### Math Predicates
+* `=`
 * `zero?`
 * `positive?`
 * `negative?`
@@ -142,9 +160,9 @@
 * `ab-data`
 * `ab-function`
 * `ab-table`
-* `ab-append-row`
-* `ab-delete-row`
-* `ab-get-row`
+* `ab-append-row` (WiP)
+* `ab-delete-row` (WiP)
+* `ab-get-row` (WiP)
 * `ab-get-value`
 * `ab-set-value`
 
