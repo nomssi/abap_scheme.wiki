@@ -94,7 +94,8 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 * `(vector->list vector start end)`  returns a newly allocated list of the objects contained in the elements of vector between start and end. Order is preserved. `Start` (inclusive) and `End` (exclusive) are optional
 
 ### Predicates
-* `null?` Tests if the input is nil or not 
+* `null?` Tests if the input is nil or not. returns #t if the object is the null list `'()`. It returns #t if the object is anything else.
+
 * `nil?` same als `null?` (alias added for compatibility with Common Lisp)
 * `eq?`
 * `eqv?`
