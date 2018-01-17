@@ -71,7 +71,8 @@
     (fib 35) time out
 
 ## Fast Fibonacci
-;;
+    
+    ;;
     ;; Function: fast-fibonacci
     ;; ------------------------
     ;; Relies on the services of a helper function to generate the nth fibonacci number
