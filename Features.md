@@ -44,8 +44,20 @@ are lists.
 The arguments to `for-each` are like the arguments to `map`, but `for-each` calls `proc` for its side effects rather than for its values. Unlike `map`, `for-each` is guaranteed to call `proc` on the elements of the lists in order from the first element(s) to the last, and the value returned by `for-each` is unspecified. If more than one list is given and not all lists have the same length, `for-each` terminates when the shortest list runs out. 
 
 ### List functions
-* `cons` Constructs a new list, making the first element the head and the second input (usually a list) the tail (like prepending, almost). If the second input is not a list, a pair is returned
-* `car` returns the first item in a list, or nil given an empty list (or nil)
+* `cons` takes two arguments and returns a new pair. The pair is list if the second argument is a list or the empty list. The first element is the head and the argument is the the tail.
+
+
+     (cons '1 '2)          is   (1 . 2)
+     (cons '1 '(2 3 4))      is   (1 2 3 4)
+     (cons '(1 2 3) '(4 5 6))  is   ((1 2 3) 4 5 6)
+
+* `car` returns the first member of a list or a pair, or an exception is the argument is not a list or nil given an empty
+
+
+     (car '(123 245 564 898))             is   123
+     (car '(first second third))           is   first
+     (car '(this (is no) more difficult))   is  this
+
 * `cdr` returns the tail of a list, which will be a list, or nil, given an empty list (or nil)
 * `caar`
 * `cadr`
