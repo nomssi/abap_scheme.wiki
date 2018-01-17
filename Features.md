@@ -47,16 +47,15 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 * `cons` takes two arguments and returns a new pair. The pair is list if the second argument is a list or the empty list. The first element is the head and the argument is the the tail.
 
 
-     (cons '1 '2)          is   (1 . 2)
-     (cons '1 '(2 3 4))      is   (1 2 3 4)
-     (cons '(1 2 3) '(4 5 6))  is   ((1 2 3) 4 5 6)
+       (cons '1 '2)          is   (1 . 2)
+       (cons '1 '(2 3 4))      is   (1 2 3 4)
+       (cons '(1 2 3) '(4 5 6))  is   ((1 2 3) 4 5 6)
 
 * `car` returns the first member of a list or a pair, or an exception is the argument is not a list or nil given an empty
 
-
-     (car '(123 245 564 898))             is   123
-     (car '(first second third))           is   first
-     (car '(this (is no) more difficult))   is  this
+       (car '(123 245 564 898))             is   123
+       (car '(first second third))           is   first
+       (car '(this (is no) more difficult))   is  this
 
 * `cdr` returns the tail of a list, which will be a list, or nil, given an empty list (or nil)
 * `caar`
