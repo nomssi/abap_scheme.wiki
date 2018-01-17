@@ -151,6 +151,33 @@ surround the entire list of declarations with matching parentheses or brackets
     '(+ 3 (* 4 5))
      => (+ 3 (* 4 5))
 
+#### Conversion Celsius -> Fahrenheit
+    
+    ;; https://see.stanford.edu/materials/icsppcs107/30-Scheme-Functions.pdf
+    ;; Function: celsius->fahrenheit
+    ;; -----------------------------
+    ;; Simple conversion function to bring a Celsius
+    ;; degree amount into Fahrenheit.
+    ;;
+    (define (celsius->fahrenheit celsius)
+    (+ (* 1.8 celsius) 32)
+
+#### Lap year check
+
+    ;; https://see.stanford.edu/materials/icsppcs107/30-Scheme-Functions.pdf
+    ;; Predicate function: _leap-year?_
+    ;; ------------------------------
+    ;; Illustrates the use of the 'or, 'and, and 'not special forms. The question mark after the
+    ;; function name isn't required, it's just customary to include a question mark at the end 
+    ;; of a function that returns a true or false.
+    ;;
+    ;; A year is a leap year if it's divisible by 400, or if it's divisible by 4 but not by 100.
+    ;;
+    (define (leap-year? year)
+    (or (and (zero? (remainder year 4))
+    (not (zero? (remainder year 100))))
+    (zero? (remainder year 400))))
+
 #### Absolute value 
     ;; abs
     (define (abs x)
@@ -167,7 +194,7 @@ surround the entire list of declarations with matching parentheses or brackets
 
 #### Factorial
     (define (factorial n)
-      (if (= n 0)
+      (if (zero? n)
         1
         (* n (factorial (- n 1)))))
 
