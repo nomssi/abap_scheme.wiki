@@ -290,7 +290,9 @@ Now execute
                  [root2 (/ (- minusb radical) divisor)])
     ; create a pair with both solutions
              (cons root1 root2))))
+
 now test
+
     (quadratic-formula 2 -4 -6)
     => ( 3 . -1 )
 
