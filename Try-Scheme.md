@@ -279,6 +279,21 @@ Now execute
     (define (improve guess x)
       (average guess (/ x guess)))
 
+### Roots of a Quadratic Polynomial
+
+     (define (quadratic-formula a b c)
+    ;; find the roots x of a quadratic equation a x**2 + b * x + c = 0
+         (let ([minusb (- 0 b)]
+               [radical (sqrt (- (* b b) (* 4 (* a c))))]
+               [divisor (* 2 a)])
+           (let ([root1 (/ (+ minusb radical) divisor)]
+                 [root2 (/ (- minusb radical) divisor)])
+    ; create a pair with both solutions
+             (cons root1 root2))))
+now test
+    (quadratic-formula 2 -4 -6)
+    => ( 3 . -1 )
+
 ### Guess my Number
     ;----------------------------------------------------------
     ;; guess my number between 1 and 100
