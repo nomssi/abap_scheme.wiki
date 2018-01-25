@@ -1,28 +1,43 @@
-## From Land of Lisp
+## Text Game Engine
+Adapted from _Land of Lisp_ by Conrad Barski
+    ;; missing CxR library function used
     (define (caddr x) (car (cddr x)))
-
+    
+    ;; Game World 
+    ; use an Association list for the Scenery
     (define *nodes* '((living-room (you are in the living-room. a wizard is snoring loudly on the couch.))
                     (garden (you are in a beautiful garden. there is a well in front of you.))
                     (attic (you are in the attic. there is a giant welding torch in the corner.))))
+    
+    ; test: Describe the location
     (assoc 'garden *nodes*)
+    
+    ;; new function 
     (define (describe-location location nodes)
-    (cadr (assoc location nodes)))
+      (cadr (assoc location nodes)))
 
+    ; test
     (describe-location 'living-room *nodes*)
 
+    ;; Describe the Paths
     (define *edges* '((living-room (garden west door)
                                 (attic upstairs ladder))
                     (garden (living-room east door))
                     (attic (living-room downstairs ladder))))
 
+    ;; new function using quasiquoting
     (define (describe-path edge)
-    `(there is a ,(caddr edge) going ,(cadr edge) from here.))
-    ; try
+      `(there is a ,(caddr edge) going ,(cadr edge) from here.))
+    
+    ; try it
     (describe-path '(garden west door))
 
+    ;; describe multiple paths at once
     (define (describe-paths location edges)
-    (apply append (map describe-path (cdr (assoc location edges)))))
-    ; try
+      (apply append (map describe-path                 ; convert edges to descriptions
+                    (cdr (assoc location edges)))))    ; find relevant edges
+    
+    ; try it
     (describe-paths 'living-room *edges*)
 
     (define *objects* '(whiskey bucket frog chain))
