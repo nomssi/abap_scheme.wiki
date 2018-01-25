@@ -100,6 +100,10 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 * `eq?`
 * `eqv?`
 * `equal?` Tests if the given arguments are equal (either by symbol or number) or, in the case of a list, whether it is the same list.
+`equal?` returns the same as `eqv?` when applied to booleans, symbols, numbers, (WiP _characters, ports,_)
+procedures, and the empty list. If two objects are `eqv?`, they must be `equal?` as well. 
+In all other cases, `equal?` may return either `#t` or `#f`.
+Even if its arguments are circular data structures, `equal?` must always terminate.
 
 ### Type predicates
 * `string?`
