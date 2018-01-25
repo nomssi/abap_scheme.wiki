@@ -1,5 +1,5 @@
 ## Text Game Engine
-Adapted from _Land of Lisp_ by Conrad Barski
+Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
 
 ### Library Functions
 
