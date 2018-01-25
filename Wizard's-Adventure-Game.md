@@ -1,10 +1,29 @@
 ## Text Game Engine
 Adapted from _Land of Lisp_ by Conrad Barski
+
+### Library Functions
+
     ;; missing CxR library function used
     (define (caddr x) (car (cddr x)))
     
-    ;; Game World 
-    ; use an Association list for the Scenery
+    ;; filter - memory efficient
+    (define (filter pred lst)
+    (reverse (filter-help pred lst '())))
+
+    (define (filter-help pred lst res)
+    (cond ((null? lst) res)
+            ((pred (car lst)) 
+            (filter-help pred (cdr lst)  (cons (car lst) res)))
+            (else 
+            (filter-help pred (cdr lst)  res))))
+
+    ;; Prepend to list
+    (define (push! elem lst)
+      (set! lst (cons elem list ))
+
+### Game World
+
+    ;; use an Association list for the Scenery
     (define *nodes* '((living-room (you are in the living-room. a wizard is snoring loudly on the couch.))
                     (garden (you are in a beautiful garden. there is a well in front of you.))
                     (attic (you are in the attic. there is a giant welding torch in the corner.))))
@@ -40,42 +59,62 @@ Adapted from _Land of Lisp_ by Conrad Barski
     ; try it
     (describe-paths 'living-room *edges*)
 
+    ;; List of visible objects
     (define *objects* '(whiskey bucket frog chain))
 
+    ;; Location of each object 
     (define *object-locations* '((whiskey living-room)
                                 (bucket living-room)
                                 (chain garden)
                                 (frog garden)))
-    ;; filter - memory efficient
-    (define (filter pred lst)
-    (reverse (filter-help pred lst '())))
-
-    (define (filter-help pred lst res)
-    (cond ((null? lst) res)
-            ((pred (car lst)) 
-            (filter-help pred (cdr lst)  (cons (car lst) res)))
-            (else 
-            (filter-help pred (cdr lst)  res))))
-
+  
+    ;; function lists objects visible at a given location
+    ;; using the filter function defined above
     (define (objects-at loc objs obj-locs)
-        (define (at-loc? obj)
+        (define (at-loc? obj)                      ; local function
             (eq? (cadr (assoc obj obj-locs)) loc))
         (filter at-loc? objs))
 
-    ; try
+    ; try it
     (objects-at 'living-room *objects* *object-locations*)
 
+    ;; description of visible objects
     (define (describe-objects loc objs obj-loc)
-    (define (describe-obj obj)
+      (define (describe-obj obj)
             `(you see a ,obj on the floor.))
-    (apply append (map describe-obj (objects-at loc objs obj-loc))))
+      (apply append (map describe-obj (objects-at loc objs obj-loc))))
 
     ; try
     (describe-objects 'living-room *objects* *object-locations*)
 
+    ;; Track the current player's position
     (define *location* 'living-room)
 
+    ;; describe it all
     (define (look)
     (append (describe-location *location* *nodes*)
             (describe-paths *location* *edges*)
             (describe-objects *location* *objects* *object-locations*)))
+
+    ;; Walking around
+    ; TO DO - define _find_
+    ;(define (walk direction)
+    ;  (let ((next (find direction
+    ;                (cdr (assoc *location* *edges*))
+    ;                :key 'cadr)))
+    ;  (if next
+    ;      (begin (set! *location* (car next))
+    ;          (look))
+    ;      `(you cannot go that way.)))
+    
+    ;; Picking Up Objects
+    (define (pickup object)
+    (cond ((member object
+                (objects-at *location* *objects* *object-locations*))
+            (push! (list object 'body) *object-locations*)
+            `(you are now carrying the ,object))
+            (else '(you cannot get that.))))
+
+    ;; Checking Our Inventory
+    (define (inventory)
+      (cons 'items- (objects-at 'body *objects* *object-locations*)))
