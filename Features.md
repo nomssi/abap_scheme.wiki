@@ -7,23 +7,21 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 * `#t` is true
 * `nil` is nil, use the empty list **`'()`** in an expression.
 
-### Native Functions
+### Supported Special Forms
+
+#### Definition
+
 * `define` (define <variable> <expression>) binds one identifier to an expression. `(define (\<func\> \<params\>) \<body\>)` defines a function
-* `(set! <variable> <expression>)` assigment. `<Expression>` is evaluated, and the resulting value is stored in the location to which `<variable>` is bound. It is an error if `<variable>` is not bound either in some region
-enclosing the `set!` expression or else globally. The result of the `set!` expression is unspecified.
+
+#### Binding constructs
+
+* `lambda` Defines an anonymous function; first input is a list of formal parameters; second is the body to be evaluated
+* `do`
 * `(let <bindings> <body>)` The binding constructs `let`, `let*`, `letrec`, `letrec*` give Scheme a block structure. The syntax is identical, but they differ in the regions they establish for their variable bindings. In a `let` expression, the initial values are computed before any of the variables become bound; 
 * in a `let*` expression, the bindings and evaluations are performed sequentially; 
 * in `letrec` and `letrec*` expressions, all bindings are in effect while their initial values are being computed, thus allowing mutually recursive definitions.
-* `lambda` Defines an anonymous function; first input is a list of formal parameters; second is the body to be evaluated
 
-* `begin` is a sequencing construct: evaluates all arguments as expressions from left to right, and the value of the last expressio is returnd; a nice way to string a lot of expressions together to be executed
-* `read`
-* `newline`
-* `display`
-* `write` (WiP)
-
-* `quote` Returns the argument verbatim, without evaluating it
-* `quasiquote` (WiP)
+#### Conditional evaluation
 
 * `if` Evaluates the first argument. If true, the second argument is evaluated. If not, a third argument is evaluated, otherwise nil (false) is returned
 * `(cond <clause1> <clause2> . . . )` The last `<clause>` can be an **else clause**, `(else <expression1> <expression2> ... )`.
@@ -31,7 +29,43 @@ enclosing the `set!` expression or else globally. The result of the `set!` expre
 values, the values of the last expression are returned. If there are no expressions, then `#t` is returned.
 
 * `(or <test1> ... )`  The `<test>` expressions are evaluated from left to right, and the value of the first expression that evaluates to a true value is returned. Any remaining expressions are not evaluated. If all expressions evaluate to #f or if there are no expressions, then #f is returned.
+* `case` 
 
+#### Sequential evaluation
+
+* `begin` is a sequencing construct: evaluates all arguments as expressions from left to right, and the value of the last expressio is returnd; a nice way to string a lot of expressions together to be executed
+
+#### Iteration
+
+* `lambda`
+* `do`
+* `named let`
+
+#### Syntactic extension
+
+* not implemented yet
+
+#### Quoting
+
+* `quote` Returns the argument verbatim, without evaluating it
+* `quasiquote` (nested quasiquoting not supported yet)
+* `unquote` `,`
+* `unquote-splicing` `,@`
+
+#### Assignment
+
+* `(set! <variable> <expression>)` assigment. `<Expression>` is evaluated, and the resulting value is stored in the location to which `<variable>` is bound. It is an error if `<variable>` is not bound either in some region
+enclosing the `set!` expression or else globally. The result of the `set!` expression is unspecified.
+
+#### Delayed evaluation
+
+* not implemented yet
+
+### Native Functions
+* `read`
+* `newline`
+* `display`
+* `write` (WiP)
 
 * `not`
 * `unless`
