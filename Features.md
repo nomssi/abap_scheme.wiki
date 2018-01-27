@@ -11,7 +11,7 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 
 #### Definition
 
-* `define` (define <variable> <expression>) binds one identifier to an expression. `(define (\<func\> \<params\>) \<body\>)` defines a function
+* `define` (define <variable> <expression>) binds one identifier to an expression. `(define (<func> <params>) <body>)` defines a function
 
 #### Binding constructs
 
