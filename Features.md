@@ -5,7 +5,7 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 ### Special Symbols
 * `#f` is **false**, everything else is true in an expression
 * `#t` is true
-* `nil` is nil, use the empty list **`'()`** in an expression.
+* `nil` is true in Scheme, use the empty list **`'()`** in expressions.
 
 ### Supported Special Forms
 
