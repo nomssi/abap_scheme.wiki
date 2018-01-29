@@ -147,11 +147,12 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
 
 * Possible game:
 
-    1> (look)
-    2> (pickup 'bucket)
-    3> (pickup 'whiskey)
-    4> (inventory)
-    5> (walk 'upstairs)
-    6> (walk 'east)
-    7> (walk 'downstairs)
-    8> (walk 'west)
+
+      1> (look)
+      2> (pickup 'bucket)
+      3> (pickup 'whiskey)
+      4> (inventory)
+      5> (walk 'upstairs)
+      6> (walk 'east)
+      7> (walk 'downstairs)
+      8> (walk 'west)
