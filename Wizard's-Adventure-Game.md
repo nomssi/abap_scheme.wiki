@@ -17,13 +17,13 @@ Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
             (else 
             (filter-help pred (cdr lst)  res))))
 
-    ;; find-loc 
-    (define (find-loc x lst)
+    ;; find-dir 
+    (define (find-dir x lst)
       (if (null? lst)
           #f
           (if (eqv? x (car (cdar lst)))
              (car lst)
-             (find-loc x (cdr lst)) )))
+             (find-dir x (cdr lst)) )))
 
     ;; Prepend to list
     (define (push! elem lst)
