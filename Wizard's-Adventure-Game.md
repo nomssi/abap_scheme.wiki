@@ -1,5 +1,5 @@
 ## Text Game Engine
-Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
+Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barski
 
 ### Library Functions
 
@@ -124,3 +124,23 @@ Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
     ;; Checking Our Inventory
     (define (inventory)
       (cons 'items- (objects-at 'body *objects* *object-locations*)))
+
+## What can you do now?
+
+* Look around:
+
+    (look)
+
+* Walk to a different location (directions in the text, e.g. west, upstairs)
+
+    (walk 'east) 
+
+* Pick up object, e.g.
+
+    (pickup chain)
+
+* Check your items
+
+    (inventory)
+
+* TO DO: perform action on the objects picked
