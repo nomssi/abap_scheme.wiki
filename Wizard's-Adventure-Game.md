@@ -111,7 +111,7 @@ Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
       (if next
           (begin (set! *location* (car next))
               (look))
-          `(you cannot go that way.)))
+          `(you cannot go that way.))))
     
     ;; Picking Up Objects
     (define (pickup object)
