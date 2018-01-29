@@ -27,7 +27,7 @@ Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
 
     ;; Prepend to list
     (define (push! elem lst)
-      (set! lst (cons elem list ))
+      (set! lst (cons elem list )))
 
 ### Game World
 
