@@ -17,6 +17,14 @@ Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
             (else 
             (filter-help pred (cdr lst)  res))))
 
+    ;; find-loc 
+    (define (find-loc x lst)
+      (if (null? lst)
+          #f
+          (if (eqv? x (car (cdar lst)))
+             (car lst)
+             (find-loc x (cdr lst)) )))
+
     ;; Prepend to list
     (define (push! elem lst)
       (set! lst (cons elem list ))
@@ -97,15 +105,13 @@ Adapted from Chapter 5 of _Land of Lisp_ by Conrad Barski
             (describe-objects *location* *objects* *object-locations*)))
 
     ;; Walking around
-    ; TO DO - define _find_
-    ;(define (walk direction)
-    ;  (let ((next (find direction
-    ;                (cdr (assoc *location* *edges*))
-    ;                :key 'cadr)))
-    ;  (if next
-    ;      (begin (set! *location* (car next))
-    ;          (look))
-    ;      `(you cannot go that way.)))
+    (define (walk direction)
+      (let ((next (find-dir direction
+                    (cdr (assoc *location* *edges*))  )))
+      (if next
+          (begin (set! *location* (car next))
+              (look))
+          `(you cannot go that way.)))
     
     ;; Picking Up Objects
     (define (pickup object)
