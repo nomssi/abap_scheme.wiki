@@ -113,7 +113,7 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
     (define (pickup object)
     (cond ((member object
                 (objects-at *location* *objects* *object-locations*))
-            :: prepend to list
+            ;; prepend to list
             (set! *object-locations* (cons (list object 'body) *object-locations*) )
             `(you are now carrying the ,object))
             (else '(you cannot get that.))))
@@ -145,11 +145,11 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
 * Possible game:
 
 
-      1> (look)
-      2> (pickup 'bucket)
-      3> (pickup 'whiskey)
-      4> (inventory)
-      5> (walk 'upstairs)
-      6> (walk 'east)
-      7> (walk 'downstairs)
-      8> (walk 'west)
+      (look)
+      (pickup 'bucket)
+      (pickup 'whiskey)
+      (inventory)
+      (walk 'upstairs)
+      (walk 'east)
+      (walk 'downstairs)
+      (walk 'west)
