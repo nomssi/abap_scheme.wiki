@@ -25,10 +25,6 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
              (car lst)
              (find-dir x (cdr lst)) )))
 
-    ;; Prepend to list
-    (define (push! elem lst)
-      (set! (lst) (cons elem lst )))
-
 ### Game World
 
     ;; use an Association list for the Scenery
@@ -117,7 +113,8 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
     (define (pickup object)
     (cond ((member object
                 (objects-at *location* *objects* *object-locations*))
-            (push! (list object 'body) *object-locations*)
+            :: prepend to list
+            (set! *object-locations* (cons (list object 'body) *object-locations*) )
             `(you are now carrying the ,object))
             (else '(you cannot get that.))))
 
