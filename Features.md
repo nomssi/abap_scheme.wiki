@@ -13,7 +13,7 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 
 * `define` (define <variable> <expression>) binds one identifier to an expression. `(define (<func> <params>) <body>)` defines a function
 
-#### Binding constructs
+#### Procedure
 
 A _lambda_ expression `(lambda <formals> <body>)` evaluates to an anonymous procedure; 
 
@@ -27,6 +27,8 @@ When the procedure is later called with some actual arguments, the environment i
 Next, the expressions in the body of the lambda expression (which, if it contains definitions, represents a `letrec*` form) will be evaluated sequentially in the extended environment. 
 
 The results of the last expression in the body will be returned as the results of the procedure call.
+
+#### Other Binding constructs
 
 * `do`
 
