@@ -15,10 +15,25 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 
 #### Binding constructs
 
-* `lambda` Defines an anonymous function; first input is a list of formal parameters; second is the body to be evaluated
+A _lambda_ expression `(lambda <formals> <body>)` evaluates to an anonymous procedure; 
+
+* `<formals>` a list of formal parameters (arguments list)
+* `<body>` a sequence of zero or more definitions followed by one or more expressions to be evaluated
+* The environment in effect when the lambda expression was evaluated is remembered as part of the procedure.
+
+When the procedure is later called with some actual arguments, the environment in which the lambda expression was evaluated will be extended by binding the variables in the formal argument list to fresh locations, and the corresponding actual argument values will be stored in those locations. 
+(A _fresh_ location is one that is distinct from every previously existing location.) 
+
+Next, the expressions in the body of the lambda expression (which, if it contains definitions, represents a `letrec*` form) will be evaluated sequentially in the extended environment. 
+
+The results of the last expression in the body will be returned as the results of the procedure call.
+
 * `do`
+
 * `(let <bindings> <body>)` The binding constructs `let`, `let*`, `letrec`, `letrec*` give Scheme a block structure. The syntax is identical, but they differ in the regions they establish for their variable bindings. In a `let` expression, the initial values are computed before any of the variables become bound; 
+
 * in a `let*` expression, the bindings and evaluations are performed sequentially; 
+
 * in `letrec` and `letrec*` expressions, all bindings are in effect while their initial values are being computed, thus allowing mutually recursive definitions.
 
 #### Conditional evaluation
