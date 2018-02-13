@@ -1,7 +1,27 @@
 ## Text Game Engine
 Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barski
 
-### Library Functions
+## What can you do?
+
+* Look around: `(look)`
+* Walk to a different location (directions in the text, e.g. west, upstairs) `(walk 'east)` 
+* Pick up object, e.g. `(pickup chain)`
+* Check your items `(inventory)`
+* Possible actions:
+
+      (look)
+      (pickup 'bucket)
+      (pickup 'whiskey)
+      (inventory)
+      (walk 'upstairs)
+      (walk 'east)
+      (walk 'downstairs)
+      (walk 'west)
+
+* TO DO: perform action on the objects picked
+
+
+### Game Logic
 
     ;; missing CxR library function used
     (define (caddr x) (car (cddr x)))
@@ -25,8 +45,7 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
              (car lst)
              (find-dir x (cdr lst)) )))
 
-### Game World
-
+    ;;; Game World
     ;; use an Association list for the Scenery
     (define *nodes* '((living-room (you are in the living-room. a wizard is snoring loudly on the couch.))
                     (garden (you are in a beautiful garden. there is a well in front of you.))
@@ -121,35 +140,3 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
     ;; Checking Our Inventory
     (define (inventory)
       (cons 'items- (objects-at 'body *objects* *object-locations*)))
-
-## What can you do now?
-
-* Look around:
-
-    (look)
-
-* Walk to a different location (directions in the text, e.g. west, upstairs)
-
-    (walk 'east) 
-
-* Pick up object, e.g.
-
-    (pickup chain)
-
-* Check your items
-
-    (inventory)
-
-* TO DO: perform action on the objects picked
-
-* Possible game:
-
-
-      (look)
-      (pickup 'bucket)
-      (pickup 'whiskey)
-      (inventory)
-      (walk 'upstairs)
-      (walk 'east)
-      (walk 'downstairs)
-      (walk 'west)
