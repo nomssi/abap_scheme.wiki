@@ -12,7 +12,7 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 #### Definition
 
 * `(define <variable> <expression>)` binds one identifier to an expression. 
-* `(define (<func> <params>) <body>)` defines a function (lambda) and binds one identifier to the function.
+* `(define (<func> <params>) <body>)` defines a procedure (lambda) and binds one identifier to the function.
 
 #### Procedure
 
