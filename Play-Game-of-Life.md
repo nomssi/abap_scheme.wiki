@@ -1,5 +1,25 @@
 ### Conway's Game of Life
 from https://rosettacode.org/wiki/Conway%27s_Game_of_Life#Scheme
+### Example universes
+ 
+#### Blinker in a 3x3 universe
+
+    (conway '((0 1 0)
+              (0 1 0)
+             (0 1 0)) 5)
+ 
+#### Glider in an 8x8 universe
+
+    (conway '((0 0 1 0 0 0 0 0)
+              (0 0 0 1 0 0 0 0)
+              (0 1 1 1 0 0 0 0)
+              (0 0 0 0 0 0 0 0)
+              (0 0 0 0 0 0 0 0)
+              (0 0 0 0 0 0 0 0)
+              (0 0 0 0 0 0 0 0)
+              (0 0 0 0 0 0 0 0)) 30)
+
+### Scheme Code
 
 
     ;;An R6RS Scheme implementation of Conway's Game of Life --- assumes
