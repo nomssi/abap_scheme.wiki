@@ -29,7 +29,12 @@ No restrictions on symbol's name
     (! #f)
     => #t
 
-#### String
+#### Characters and Strings
+
+A single character can be specified as
+
+   #\a
+
 A string is a group of characters enclosed in double quotation marks.
 
     ;; valid string: "I am a string"
@@ -37,6 +42,9 @@ A string is a group of characters enclosed in double quotation marks.
     => Hello World
 
 #### Numbers
+
+ABAP Scheme _currently_ deviate from the Scheme standard. There is only one number type, with an internal distinction is done between exact (integer) and inexact numbers (everything else).
+
 LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
 
     (+ 1 2)
@@ -92,6 +100,28 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
     (vector 'a 'b)
     => #( a b )
 
+### lambda / function definition
+    ;; Functions
+    ;; (define (function_name arguments)
+    ;;           ... function body ... )
+    ;; ... body ... )
+    (define (f n)
+              (+ n 10) )
+      (f 5)
+
+    ;; the quote function - the argument is NOT evaluated
+    ;; it is kept as a LIST of argument
+    (quote (+ 3 (* 4 5)) )
+    => (+ 3 (* 4 5))
+
+    ;; the single quotation mark = quote function
+    '(+ 3 (* 4 5))
+     => (+ 3 (* 4 5))
+
+#### Syntax Special Forms
+
+   and begin case cond define do if lambda let let* letrec or quote set!
+
 #### Comparison
     (define x 3)
     => x
@@ -141,24 +171,6 @@ surround the entire list of declarations with matching parentheses or brackets
            (b (+ a 2)))
       b)
     => 7
-
-### lambda / function definition
-    ;; Functions
-    ;; (define (function_name arguments)
-    ;;           ... function body ... )
-    ;; ... body ... )
-    (define (f n)
-              (+ n 10) )
-      (f 5)
-
-    ;; the quote function - the argument is NOT evaluated
-    ;; it is kept as a LIST of argument
-    (quote (+ 3 (* 4 5)) )
-    => (+ 3 (* 4 5))
-
-    ;; the single quotation mark = quote function
-    '(+ 3 (* 4 5))
-     => (+ 3 (* 4 5))
 
 #### Conversion Celsius -> Fahrenheit
     
