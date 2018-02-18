@@ -7,9 +7,9 @@
 * The workbench (report ZZ_LISP_IDE) makes it easy to try sample code in REPL mode
 
 ### Scheme Sample Code
-* [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Try-Scheme)
-* [Rational Numbers](https://github.com/nomssi/abap_scheme/wiki/Rational-Numbers)
-* [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Higher-Order-Functions)
+* [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Scheme)
+* [Rational Numbers](https://github.com/nomssi/abap_scheme/wiki/Learn-Rational-Numbers)
+* [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Learn-Higher-Order-Functions)
 
 ### Introduction to Scheme 
 * Tutorials: [TYSF](http://ds26gte.github.io/tyscheme/index-Z-H-1.html) | [SICP](https://mitpress.mit.edu/sicp/) | [HtDP](http://www.htdp.org/2018-01-06/) | [UCSC](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html) | [YAST](http://www.shido.info/lisp/idx_scm_e.html) | [TSPL](https://www.scheme.com/tspl4/)
