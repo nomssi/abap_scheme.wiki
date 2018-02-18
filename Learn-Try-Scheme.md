@@ -215,6 +215,11 @@ or
             1
             (* n (factorial (- n 1))))))
 
+or
+
+    (define (factorial n)
+      (apply * (iota n 1)))
+
 #### Square
     ;; Square
     (define (square x) (* x x)) 
