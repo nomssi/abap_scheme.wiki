@@ -235,6 +235,21 @@ or
               new
               (rev (cdr ls) (cons (car ls) new))))))
 
+#### Flatten
+    (define (atom? x) (not (or (pair? x) (null? x) (vector? x))))
+    (define (flatten x)  
+      (letrec    
+        ((f (lambda (x r)
+               (cond ((null? x) r)
+                        ((atom? x) (cons x r))
+                        (else (f (car x)  
+                                 (f (cdr x) r)))))))    
+        (f x ())))
+
+
+    (flatten '((a) (b (c)) (d (e (f)))))
+    => ( a b c d e f )
+
 ### Sample Code
 ### Primes
     ;
