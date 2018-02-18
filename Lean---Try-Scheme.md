@@ -79,6 +79,15 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
     (member "fall" (list "hop" "skip" "jump")) ; check for an element
     ==> #f
 
+#### Circular List
+
+    (define c '(1 2 3 4))
+    => c
+    (set-cdr! (cddr c) c)
+    => nil
+    c
+    => #0 = ( 1 2 3 . #0# )
+
 #### Vector
     (vector 'a 'b)
     => #( a b )
