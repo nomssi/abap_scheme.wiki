@@ -406,7 +406,6 @@ A [Quine](http://www.nyx.net/~gthompso/quine.htm)
                (list x (list (quote quote) x)))))
 
 ### String Matcher
-
     ;; http://www.brics.dk/RS/03/20/BRICS-RS-03-20.pdf
     ;; A staged quadratic-time string matcher
     (define (main pattern text)
@@ -417,13 +416,33 @@ A [Quine](http://www.nyx.net/~gthompso/quine.htm)
         (if (= (string-length text) k)
             -1
             (compare pattern text j k))))
+
+    ;; Backtracking also using one character of negative information
     (define (compare pattern text j k)
-    (if (equal? (string-ref pattern j) (string-ref text k))
-        (match pattern text (+ j 1) (+ k 1))
-        (let ([s (rematch pattern j)])
-            (if (= s -1)
+      (if (equal? (string-ref text k)
+                  (string-ref pattern j))
+          (match pattern text (+ j 1) (+ k 1))
+          (let ([s (rematch-neg pattern j)])
+             (if (= s -1)
                 (match pattern text 0 (+ k 1))
                 (compare pattern text s k)))))
+
+    (define (rematch-neg pattern i)
+      (if (= i 0)
+      -1
+      (let ([j (rematch pattern i)])
+        (if (equal? (string-ref pattern j)
+                    (string-ref pattern i))
+            (rematch-neg pattern j)
+            j))))
+
+    ;    (define (compare pattern text j k)
+    ;    (if (equal? (string-ref pattern j) (string-ref text k))
+    ;        (match pattern text (+ j 1) (+ k 1))
+    ;        (let ([s (rematch pattern j)])
+    ;            (if (= s -1)
+    ;                (match pattern text 0 (+ k 1))
+    ;                (compare pattern text s k)))))
 
     ;; Compositional backtracking suitable for fast partial evaluation
     (define (rematch pattern i)
@@ -439,17 +458,6 @@ A [Quine](http://www.nyx.net/~gthompso/quine.htm)
                     (try-subproblem (rematch pattern j)))))])
             (try-subproblem (rematch pattern (- i 1))))))
 
-    ;(define (rematch pattern i)
-    ;  (if (= i 0)
-    ;     -1
-    ;     (letrec ([try (lambda (jp kp)
-    ;                     (if (= kp i)
-    ;                         jp
-    ;                         (if (equal? (string-ref pattern jp)
-    ;                                     (string-ref pattern kp))
-    ;                             (try (+ jp 1) (+ kp 1))
-    ;                             (try 0 (+ (- kp jp) 1)))))])
-    ;       (try 0 1))))
 
 More Examples from https://github.com/hmgle/yascm
 
