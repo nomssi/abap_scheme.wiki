@@ -1,4 +1,4 @@
-(define guess-my-number
+    (define guess-my-number
     (begin (display "~ The number guessing game ~")
         (display "Please enter a number between 1 - 99: ")
         (do ([quit #f]
