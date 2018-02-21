@@ -8,8 +8,6 @@
         [set! guess (read)]
         [if (not (number? guess))
             (begin (display "Good bye...") (set! quit #t))
-            (begin (cond ((< guess answer) (display "Too low."))
-                        ((> guess answer) (display "Too high."))
-                        (else (display "Correct!")
-                            (set! quit #t)
-                            (display "Please guess again: "))) )  ] ) ) )
+            (begin (cond ((< guess answer) (display "Too low. Please guess again: ") )
+                        ((> guess answer) (display "Too high. Please guess again: ") )
+                        (else (display "Correct!") (set! quit #t) )) )  ] ) ) )
