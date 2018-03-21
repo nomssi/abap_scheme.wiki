@@ -5,7 +5,7 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 ### Special Symbols
 
 #### Integer
-Integers are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, use type `int8` in the Definition
+Integers are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, Change the ABAP Code Definition to use type `int8` in include `YY_LIB_LISP`
 
       TYPES tv_int TYPE i.            " integer data type, use int8 if available
 
