@@ -3,6 +3,24 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 > Scheme is a statically scoped and properly tail recursive dialect of the Lisp programming language invented by Guy Lewis Steele Jr. and Gerald Jay Sussman. It was designed to have exceptionally clear and simple semantics and few different ways to form expressions.
 
 ### Special Symbols
+
+#### Integer
+Integers are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, use type `int8` in the Definition
+
+      TYPES tv_int TYPE i.            " integer data type, use int8 if available
+
+#### Real
+Reals are mapped to the `decfloaf34` type.
+
+      TYPES tv_real TYPE decfloat34.
+
+#### Rational
+Example of rational numbers:
+
+    1/3
+    (+ 3/5 0.4)
+
+### Special Symbols
 * `#f` is **false**, everything else is true in an expression
 * `#t` is true
 * `nil` is true in Scheme, use the empty list **`'()`** in expressions.
@@ -61,7 +79,8 @@ values, the values of the last expression are returned. If there are no expressi
 
 #### Syntactic extension
 
-* not implemented yet
+* `define-macro` Common-Lisp style 
+* `define-syntax` not implemented yet
 
 #### Quoting
 
