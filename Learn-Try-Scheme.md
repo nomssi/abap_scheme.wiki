@@ -43,7 +43,7 @@ A string is a group of characters enclosed in double quotation marks.
 
 #### Numbers
 
-ABAP Scheme _currently_ deviate from the Scheme standard. There is only one number type, with an internal distinction is done between exact (integer) and inexact numbers (everything else).
+ABAP Scheme _currently_ supports integer, rational and real numbers. Integers and rationals are exact (integer), everything else else is inexact.
 
 LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
 
@@ -52,9 +52,13 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
     (+ 1 'foo)
     => Eval: foo is not a number [+]
 
+    ; Rational  
+    (+ 2/5 10/6)
+    => 31/15
+
     ; infix notation is (60 * 9 / 5) + 32
     (+ (* (/ 9 5) 60) 32)
-    => 140.0
+    => 140
     
     ; infix 2 * cos( 0 ) * ( 4 + 6 )
     (* 2 (cos 0) (+ 4 6))
