@@ -4,7 +4,7 @@
 
 The place to get started with ABAP Scheme.
 * Start workbench report ZZ_LISP_IDE and try sample code
-* Read about [features](https://github.com/nomssi/abap_scheme/wiki/Features), i.e. native operations, predicates, trigonometric functions, math, simple I/O
+* Read about [features](https://github.com/nomssi/abap_scheme/wiki/Features), i.e. native operations, predicates, math, simple I/O
 * Create an issue to get help.
 
 ### Scheme Sample Code
