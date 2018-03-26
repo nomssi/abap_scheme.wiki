@@ -9,7 +9,7 @@
   * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Learn-Higher-Order-Functions)
 
 * Read about [features](https://github.com/nomssi/abap_scheme/wiki/Features), i.e. native operations, predicates, math, simple I/O
-* Create an issue to get help.
+* Create an [issue](https://github.com/nomssi/abap_scheme/issues) to get help.
 
 ### Introduction to Scheme 
 * Tutorials: [TYSF](http://ds26gte.github.io/tyscheme/index-Z-H-1.html) | [SICP](https://mitpress.mit.edu/sicp/) | [HtDP](http://www.htdp.org/2018-01-06/) | [UCSC](https://classes.soe.ucsc.edu/cmps112/Spring03/languages/scheme/SchemeTutorialA.html) | [YAST](http://www.shido.info/lisp/idx_scm_e.html) | [TSPL](https://www.scheme.com/tspl4/)
