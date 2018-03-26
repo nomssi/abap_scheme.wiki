@@ -1,12 +1,15 @@
 # Welcome to the abap_scheme wiki!
 
-### ABAP Scheme
+### What's here?
 
-* [Features](https://github.com/nomssi/abap_scheme/wiki/Features) native operations, predicates, trigonometric functions, math, simple I/O
-* can be called from ABAP code e.g. for an formula evaluation
-* The workbench (report ZZ_LISP_IDE) makes it easy to try sample code in REPL mode
+The place to get started with ABAP Scheme.
+* Start workbench report ZZ_LISP_IDE and try sample code
+* Read about [features](https://github.com/nomssi/abap_scheme/wiki/Features), i.e. native operations, predicates, trigonometric functions, math, simple I/O
+* Create an issue to get help.
 
 ### Scheme Sample Code
+The workbench (report ZZ_LISP_IDE) makes it easy to try sample code in REPL mode
+
 * [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Scheme)
 * [Rational Numbers](https://github.com/nomssi/abap_scheme/wiki/Learn-Rational-Numbers)
 * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Learn-Higher-Order-Functions)
