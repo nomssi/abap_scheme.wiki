@@ -124,7 +124,15 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
 
 #### Syntax Special Forms
 
-   and begin case cond define do if lambda let let* letrec or quote set!
+   and begin case cond define do if else lambda let let* letrec or quote set!
+
+#### Predicates
+
+  Functions that return `#t` or `#f`. The convention is to use a ? as the last character in the name, e.g.
+
+    ; atom?
+    (define (atom? x)
+        (and (not (pair? x)) (not (null? x))))
 
 #### Comparison
     (define x 3)
