@@ -23,7 +23,7 @@ Evaluate a symbol
      x
      => Eval: Symbol x is unbound
 
-No restrictions on symbol's name
+Very few restrictions on symbol's name
 
     (define ! not)
     => !
