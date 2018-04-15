@@ -17,6 +17,7 @@ like global field-symbols in ABAP
     (define b 2)
 
 Evaluate a symbol
+
      a
      => 1
      x
