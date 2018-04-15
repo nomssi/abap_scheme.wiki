@@ -133,7 +133,7 @@ Functions that return `#t` or `#f`. The convention is to use ? as the last chara
 
     ; atom?
     (define (atom? x)
-        (and (not (pair? x)) (not (null? x))))
+        (not (or (pair? x) (null? x) (vector? x))))
 
 #### Comparison
     (define x 3)
