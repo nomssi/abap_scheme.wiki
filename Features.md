@@ -4,6 +4,11 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 
 ### Special Symbols
 
+#### Boolean
+
+* `#f` is **false**, everything else is true _in an expression_
+* `#t` is true
+
 #### Integer
 Integers are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, Change the ABAP Code Definition to use type `int8` in include `YY_LIB_LISP`
 
@@ -20,12 +25,10 @@ Example of rational numbers:
     1/3
     (+ 3/5 0.4)
 
-### Special Symbols
-* `#f` is **false**, everything else is true in an expression
-* `#t` is true
-* `nil` is true in Scheme, use the empty list **`'()`** in expressions.
+#### Special Symbols
 
-### Supported Special Forms
+* `nil` is supported as the empty list **`'()`** for compatibility, but it is NOT true #t is Scheme.
+* `eof-object`
 
 #### Definition
 
@@ -47,6 +50,22 @@ Next, the expressions in the body of the lambda expression (which, if it contain
 
 The results of the last expression in the body will be returned as the results of the procedure call.
 
+#### Syntactic extension
+
+* `define-syntax` not implemented yet
+
+Hygienic macros are not implemented yet, but the keyword `define-syntax` is reserved. Support for non-hygienic macros is implemented with the special forms:
+
+* `define-macro` Common-Lisp style macros
+
+* `macroexpand`
+
+* `gensym`
+
+#### Continuations
+
+* `call-with-current-continuation` and `call/cc` are reserved special forms not implemented yet
+
 #### Other Binding constructs
 
 * `do`
@@ -60,12 +79,19 @@ The results of the last expression in the body will be returned as the results o
 #### Conditional evaluation
 
 * `if` Evaluates the first argument. If true, the second argument is evaluated. If not, a third argument is evaluated, otherwise nil (false) is returned
+
 * `(cond <clause1> <clause2> . . . )` The last `<clause>` can be an **else clause**, `(else <expression1> <expression2> ... )`.
+
 * `(and <test1> ... )`  The `<test>` expressions are evaluated from left to right, and if any expression evaluates to `#f` then `#f` is returned. Any remaining expressions are not evaluated. If all the expressions evaluate to true
 values, the values of the last expression are returned. If there are no expressions, then `#t` is returned.
 
 * `(or <test1> ... )`  The `<test>` expressions are evaluated from left to right, and the value of the first expression that evaluates to a true value is returned. Any remaining expressions are not evaluated. If all expressions evaluate to #f or if there are no expressions, then #f is returned.
+
 * `case` 
+
+*  `unless` 
+
+*  `when` 
 
 #### Sequential evaluation
 
@@ -73,14 +99,7 @@ values, the values of the last expression are returned. If there are no expressi
 
 #### Iteration
 
-* `lambda`
-* `do`
-* `named let`
-
-#### Syntactic extension
-
-* `define-macro` Common-Lisp style 
-* `define-syntax` not implemented yet
+* `lambda`, `do`, `named let`
 
 #### Quoting
 
@@ -105,16 +124,29 @@ enclosing the `set!` expression or else globally. The result of the `set!` expre
 * `write` (WiP)
 
 * `not`
-* `unless`
-* `when`
+
 * `apply`
+
 * `(map proc list1 list2 ... )` It is an error if `proc` does not accept as many arguments as there are lists and return a single value.
 The `map` procedure applies `proc` element-wise to the elements of the lists and returns a list of the results, in order. If more than one list is given and not all lists have the same length, map terminates when the shortest list runs out. 
+
 * `(for-each proc list1 list2 ... )` It is an error if `proc` does not accept as many arguments as there
 are lists.
 The arguments to `for-each` are like the arguments to `map`, but `for-each` calls `proc` for its side effects rather than for its values. Unlike `map`, `for-each` is guaranteed to call `proc` on the elements of the lists in order from the first element(s) to the last, and the value returned by `for-each` is unspecified. If more than one list is given and not all lists have the same length, `for-each` terminates when the shortest list runs out. 
 
 ### List functions
+
+* `list` makes a list out of all given arguments
+* `(make-list m)` returns a list of length n and every atom is an empty list
+
+* `length` length of given list
+* `(list-tail list k)` returns the subchain of list obtained by omitting the first k elements
+* `(list-ref list k)` returns the kth element of list.
+* `list-copy` returns a copy of a list.
+* `(list->vector list)` returns a newly created vector initialized to the elements of the list list. Order is preserved.
+* `iota` 
+* `null?` Tests if the input is nil or not. returns #t if the object is the null list `'()`. It returns #t if the object is anything else.
+
 * `cons` takes two arguments and returns a new pair. The pair is list if the second argument is a list or the empty list. The first element is the head and the argument is the the tail.
 
 
@@ -129,23 +161,20 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
        (car '(this (is no) more difficult))   is  this
 
 * `cdr` returns the tail of a list, which will be a list, or nil, given an empty list (or nil)
+
 * `caar`
 * `cadr`
 * `cdar`
 * `cddr`
+
 * `set-car!`
 * `set-cdr!`
-* `list` makes a list out of all given arguments
 
 * `append`  pure/functional append - Creates a new list by append the last element to the concatenation of all previous lists
+
 * `append!` unsafe append, faster
 
-* `length` length of given list
 * `reverse` reverse list
-* `(make-list m)` returns a list of length n and every atom is an empty list
-* `(list-tail list k)` returns the subchain of list obtained by omitting the first k elements
-* `(list-ref list k)` returns the kth element of list.
-* `(list->vector list)` returns a newly created vector initialized to the elements of the list list. Order is preserved.
 
 * `(memq obj list)`  return the first sublist of list whose `car` is `obj`, where the sublists of list are the non-empty lists returned by `(list-tail list k)` for k less than the length of list. If obj does not occur in list, then #f (not the empty list) is returned. `memq` uses `eq?` to compare obj with the elements of list
 * `memv`  uses `eqv?` to compare obj with the elements of list
@@ -157,6 +186,7 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 * `assoc`
 
 ### Vectors
+
 * `make-vector`
 * `vector`
 * `vector-length`
@@ -164,12 +194,34 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 * `(vector-set! vector k obj)`
 * `(vector->list vector start end)`  returns a newly allocated list of the objects contained in the elements of vector between start and end. Order is preserved. `Start` (inclusive) and `End` (exclusive) are optional
 
+### Chars
+
+* `digit-value`
+* `char->integer`
+* `integer->char`
+* `char-uppercase`
+* `char-downcase`
+
+* `char-alphabetic?`
+* `char-numeric?`
+* `char-whitespace?`
+* `char-upper-case?`
+* `char-lower-case?`
+
+* `char=?`
+* `char<?`
+* `char>?`
+* `char<=?`
+* `char>=?`
+
 ### Predicates
-* `null?` Tests if the input is nil or not. returns #t if the object is the null list `'()`. It returns #t if the object is anything else.
 
 * `nil?` same als `null?` (alias added for compatibility with Common Lisp)
+
 * `eq?`
+
 * `eqv?`
+
 * `equal?` Tests if the given arguments are equal (either by symbol or number) or, in the case of a list, whether it is the same list.
 `equal?` returns the same as `eqv?` when applied to booleans, symbols, numbers, (WiP _characters, ports,_)
 procedures, and the empty list. If two objects are `eqv?`, they must be `equal?` as well. 
@@ -177,6 +229,7 @@ In all other cases, `equal?` may return either `#t` or `#f`.
 Even if its arguments are circular data structures, `equal?` must always terminate.
 
 ### Type predicates
+
 * `string?`
 * `hash?`
 * `number?`
@@ -193,22 +246,68 @@ Even if its arguments are circular data structures, `equal?` must always termina
 * `alist?`
 
 ### Comparison
+
 * `>`
 * `>=`
 * `<`
 * `<=`
 * `=`
 
+#### Ports
+
+* `current-input-port`
+* `current-output-port`
+* `current-error-port`
+
+* `open-input-string`
+* `open-output-string`
+* `get-output-string`
+
+* `close-input-port`
+* `close-output-port`
+* `close-error-port`
+
+* `input-port?`
+* `output-port?`
+* `textual-port?`
+* `binary-port?`
+* `input-port-open?`
+* `output-port-open?`
+* `eof-object?`
+
 ### Hash related
+
 * `make-hash` Create a hash
 * `hash-get` Get an element from a hash
 * `hash-insert` Insert an element into a hash
 * `hash-remove` Remove an element from a hash
 * `hash-keys`
 
-
 ### Strings
+
+* `string`
+* `make-string`
 * `number->string`
+* `string->number`
+* `string->list`
+* `string->symbol`
+* `symbol->string`
+* `string-append`
+* `string-length`
+* `string-copy`
+* `substring`
+* `string-set!`
+
+* `string=?`
+* `string-ci=?`
+* `string<?`
+* `string-ci<?`
+* `string>?`
+* `string-ci>?`
+* `string<=?`
+* `string-ci<=?`
+* `string>=?`
+* `string-ci>=?`
 
 ### Math
 * `+` add
@@ -245,6 +344,8 @@ Even if its arguments are circular data structures, `equal?` must always termina
 * `random`
 * `max`
 * `min`
+* `gcd`
+* `lcm`
 
 ### Math Predicates
 * `=`
@@ -257,6 +358,7 @@ Even if its arguments are circular data structures, `equal?` must always termina
 ### ABAP Integration
 * `ab-data`
 * `ab-function`
+* `ab-func-param`
 * `ab-table`
 * `ab-append-row` (WiP)
 * `ab-delete-row` (WiP)
@@ -269,4 +371,5 @@ Even if its arguments are circular data structures, `equal?` must always termina
 
 * `ab-sy`
 
-
+* `sql-query` ADBC execute SQL
+* `define-query` ADBC prepare SQL
