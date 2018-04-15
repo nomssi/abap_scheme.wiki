@@ -17,10 +17,10 @@ like global field-symbols in ABAP
     (define b 2)
 
 Evaluate a symbol
-    a
-    => 1
-    x
-    => Eval: Symbol x is unbound
+     a
+     => 1
+     x
+     => Eval: Symbol x is unbound
 
 No restrictions on symbol's name
 
