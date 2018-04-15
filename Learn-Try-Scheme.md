@@ -129,7 +129,7 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
 
 #### Predicates
 
-  Functions that return `#t` or `#f`. The convention is to use a ? as the last character in the name, e.g.
+Functions that return `#t` or `#f`. The convention is to use ? as the last character in the name, e.g.
 
     ; atom?
     (define (atom? x)
