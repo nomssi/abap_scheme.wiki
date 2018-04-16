@@ -87,11 +87,18 @@ values, the values of the last expression are returned. If there are no expressi
 
 * `(or <test1> ... )`  The `<test>` expressions are evaluated from left to right, and the value of the first expression that evaluates to a true value is returned. Any remaining expressions are not evaluated. If all expressions evaluate to #f or if there are no expressions, then #f is returned.
 
-* `case` 
+* `(case <key> <clause_1> <clause_2> ...)`
+<key> can be any expression. Each clause has the form `((<datum_1> ...) <expression_1> <expression_2> ...)`. Alternatively, a `<clause>` can be of the form `((<datum_1> ...) => <expression>)`.
 
-*  `unless` 
+The last `<clause>` can be an _else clause_, which has one of the forms `(else <expression_1> <expression_2> ...)` or `(else => <expression>)`.
 
-*  `when` 
+Guarded Evaluation:
+
+*  `(unless <test> <expression_1> <expression_2> ...)` 
+If expression `<test>` evaluates to `#f`, then the expressions are evaluated in order. The value of the last expression is returned, or `'()`.
+
+*  `(when <test> <expression_1> <expression_2> ...)` 
+If expression `<test>` evaluates to a true value, the expressions are evaluated in order. The value of the last expression is returned, or `'()`.
 
 #### Sequential evaluation
 
