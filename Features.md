@@ -89,7 +89,6 @@ values, the values of the last expression are returned. If there are no expressi
 
 * `(case <key> <clause_1> <clause_2> ...)`
 <key> can be any expression. Each clause has the form `((<datum_1> ...) <expression_1> <expression_2> ...)`. Alternatively, a `<clause>` can be of the form `((<datum_1> ...) => <expression>)`.
-
 The last `<clause>` can be an _else clause_, which has one of the forms `(else <expression_1> <expression_2> ...)` or `(else => <expression>)`.
 
 Guarded Evaluation:
