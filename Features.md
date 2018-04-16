@@ -219,6 +219,11 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 * `char>?`
 * `char<=?`
 * `char>=?`
+* `char-ci=?`
+* `char-ci<?`
+* `char-ci>?`
+* `char-ci<=?`
+* `char-ci>=?`
 
 ### Predicates
 
