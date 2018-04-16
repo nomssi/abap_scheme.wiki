@@ -5,7 +5,6 @@
 * Start workbench report ZZ_LISP_IDE and try sample code
 
   * [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Scheme)
-  * [Rational Numbers](https://github.com/nomssi/abap_scheme/wiki/Learn-Rational-Numbers)
   * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Learn-Higher-Order-Functions)
 
 * Read about [features](https://github.com/nomssi/abap_scheme/wiki/Features), i.e. native operations, predicates, math, simple I/O
