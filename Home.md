@@ -6,7 +6,7 @@
 
   * [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Scheme)
   * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Learn-Higher-Order-Functions)
-  * A larger program: [Symbolic Derivation](https://github.com/nomssi/abap_scheme/wiki/Learn-Symbolic-Derivation)
+  * A larger program: [Symbolic Derivation](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Symbolic-Derivation)
 
 * Read about [features](https://github.com/nomssi/abap_scheme/wiki/Features), i.e. native operations, predicates, math, simple I/O
 * Create an [issue](https://github.com/nomssi/abap_scheme/issues) to get help.
