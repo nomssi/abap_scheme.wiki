@@ -206,10 +206,22 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 
 ### Vectors
 
-* `make-vector`
-* `vector`
-* `vector-length`
-* `(vector-ref vector k)`
+* `(make-vector k)` returns a newly allocated vector of k elements.
+* `(make-vector k fill)` if a second argument is given, then each element is initialized to fill. Otherwise the initial contents of each element is unspeciﬁed.
+* `(vector obj ...)` returns a newly allocated vector whose elements contain the given arguments. It is analogous to list.
+
+      (vector 'a 'b 'c) => #(a b c)
+
+* `(vector-length vector)` returns the number of elements in vector as an exact integer
+* `(vector-ref vector k)` returns the contents of element k of vector. It is an error if k is not a valid index of vector.
+ 
+      (vector-ref '#(1 1 2 3 5 8 13 21) 
+                   5) => 8
+      (vector-ref '#(1 1 2 3 5 8 13 21)
+                    (exact 
+                      (round (* 2 (acos -1))))) 
+                    => 13
+
 * `(vector-set! vector k obj)`
 * `(vector->list vector start end)`  returns a newly allocated list of the objects contained in the elements of vector between start and end. Order is preserved. `Start` (inclusive) and `End` (exclusive) are optional
 
