@@ -91,6 +91,19 @@ values, the values of the last expression are returned. If there are no expressi
 <key> can be any expression. Each clause has the form `((<datum_1> ...) <expression_1> <expression_2> ...)`. Alternatively, a `<clause>` can be of the form `((<datum_1> ...) => <expression>)`.
 The last `<clause>` can be an _else clause_, which has one of the forms `(else <expression_1> <expression_2> ...)` or `(else => <expression>)`.
 
+      (case (* 2 3) 
+        ((2 3 5 7) 'prime) 
+        ((1 4 6 8 9) 'composite))  ; => composite
+
+      (case (car '(c d)) 
+         ((a) 'a) 
+         ((b) 'b))  ; => unspecified '()
+
+      (case (car '(c d)) 
+        ((a e i o u) 'vowel) 
+        ((w y) 'semivowel) 
+        (else => (lambda (x) x)))  ; => c
+
 Guarded Evaluation:
 
 *  `(unless <test> <expression_1> <expression_2> ...)` 
@@ -299,7 +312,16 @@ Even if its arguments are circular data structures, `equal?` must always termina
 * `string`
 * `make-string`
 * `number->string`
-* `string->number`
+* `(string->number string)`
+
+      (string->number "100")    ; => 100
+      (string->number "1e2") ; => 100.0 
+
+* `(string->number string radix)` (WiP)
+Returns a number of the maximally precise representation expressed by the given string. It is an error if radix is not 2, 8, 10, or 16. 
+
+      (string->number "100" 16) ; => 256
+
 * `string->list`
 * `string->symbol`
 * `symbol->string`
