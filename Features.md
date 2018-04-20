@@ -191,7 +191,7 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 
 * `append`  pure/functional append - Creates a new list by append the last element to the concatenation of all previous lists
 
-* `append!` unsafe append, faster
+* `append!` faster but unsafe, faster, not in R7RS. Apart from the last list, each list is linked to the next vai `set-cdr!`.
 
 * `reverse` reverse list
 
@@ -227,7 +227,13 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 
 ### Chars
 
-* `digit-value`
+* `(digit-value char)` returns the numeric value (0 to 9) of its argument if it is a numeric digit (that is, if `char-numeric?` returns `#t`), or `#f` on any other character.
+
+      (digit-value #\3) => 3
+      (digit-value #\x0664) => 4
+      (digit-value #\x0AE6) => 0
+      (digit-value #\x0EA6) => #f
+
 * `char->integer`
 * `integer->char`
 * `char-uppercase`
