@@ -345,8 +345,16 @@ Returns a number of the maximally precise representation expressed by the given 
 * `symbol->string`
 * `string-append`
 * `string-length`
-* `string-copy`
-* `substring`
+* `(string-copy string)` 
+* `(string-copy string start)`
+* `(string-copy string start end)` returns a newly allocated copy of the part of the given string between `start` and `end`.
+
+      (define a "Yui") 
+      (define b (string-copy a)) 
+      (list a b) => ( "Yui" "Yui" )
+
+* `(substring string start end)` returns a newly allocated string formed from the characters of string beginning with index `start` and ending with index `end`. This is equivalent to calling `string-copy` with the same arguments, but is provided for backward compatibility and stylistic ﬂexibility.
+
 * `string-set!`
 
 * `string=?`
