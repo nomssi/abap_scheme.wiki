@@ -31,8 +31,9 @@ Fewer restrictions on symbol's name
     => #t
 
 Assignment
-
-    (set! sqrt-of-2 (sqrt 2))
+    
+    (define game-over #f)
+    (set! game-over #t)
 
 #### Characters and Strings
 
