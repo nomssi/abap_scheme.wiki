@@ -23,12 +23,16 @@ Evaluate a symbol
      x
      => Eval: Symbol x is unbound
 
-Very few restrictions on symbol's name
+Fewer restrictions on symbol's name
 
     (define ! not)
     => !
     (! #f)
     => #t
+
+Assignment
+
+    (set! sqrt-of-2 (sqrt 2))
 
 #### Characters and Strings
 
