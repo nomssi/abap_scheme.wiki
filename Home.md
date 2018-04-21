@@ -2,9 +2,9 @@
 
 ### Get Started with ABAP Scheme
 
-* Start workbench report ZZ_LISP_IDE and try sample code
+* Start workbench report ZZ_LISP_IDE and try sample code. 
 
-  * [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Scheme)
+  * [Try Scheme](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Scheme). Use the prefix notation for function calls, e.g. write `(abs -2)` or `(+ 1 4)` instead of abs( -2 )  or 1 + 4.
   * [Higher Order Functions](https://github.com/nomssi/abap_scheme/wiki/Learn-Higher-Order-Functions)
   * A larger program: [Symbolic Derivation](https://github.com/nomssi/abap_scheme/wiki/Learn-Try-Symbolic-Derivation)
 
