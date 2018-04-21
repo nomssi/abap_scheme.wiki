@@ -35,7 +35,7 @@ Example of rational numbers:
 * `(define <variable> <expression>)` binds one identifier to an expression. 
 * `(define (<func> <params>) <body>)` defines a procedure (lambda) and binds one identifier to the function.
 
-#### Procedure
+#### Procedures
 
 A _lambda_ expression `(lambda <formals> <body>)` evaluates to an anonymous procedure; 
 
@@ -49,6 +49,32 @@ When the procedure is later called with some actual arguments, the environment i
 Next, the expressions in the body of the lambda expression (which, if it contains definitions, represents a `letrec*` form) will be evaluated sequentially in the extended environment. 
 
 The results of the last expression in the body will be returned as the results of the procedure call.
+
+      (lambda (x) (+ x x)) => ; a procedure 
+      ((lambda (x) (+ x x)) 4) => 8
+
+      (define reverse-subtract 
+        (lambda (x y) (- y x)))
+
+      (reverse-subtract 7 10) => 3
+      
+      (define add4 
+        (let ((x 4)) 
+          (lambda (y) (+ x y))))
+      (add4 6) => 10 
+
+`<formals>` have one of the following forms:
+
+* `(<variable_1> ...)`: The procedure takes a ﬁxed number of arguments; when the procedure is called, the arguments will be stored in fresh locations that are bound to the corresponding variables.
+* `<variable>`: The procedure takes any number of arguments; when the procedure is called, the sequence of actual arguments is converted into a newly allocated list, and the list is stored in a fresh location that is bound to `<variable>`.
+* `(<variable_1> ... <variable_n> . <variable_n+1>)`: If a space-delimited period precedes the last variable, then the procedure takes n or more arguments, where n is the number of formal arguments before the period (it is an error if there is not at least one). The value stored in the binding of the last variable will be a newly allocated list of the actual arguments left over after all the other actual arguments have been matched up against the other formal arguments. 
+
+It is an error for a `<variable_i>` to appear more than once in `<formals>`.
+
+      ((lambda x x) 3 4 5 6) => (3 4 5 6) 
+      ((lambda (x y . z) z) 
+        3 4 5 6)             => (5 6) 
+
 
 #### Syntactic extension
 
