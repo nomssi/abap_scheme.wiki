@@ -426,7 +426,7 @@ Returns a number of the maximally precise representation expressed by the given 
 * `remainder`
 * `modulo`
 * `quotient`
-* `random`
+* `(random n)` returns an integer between 0 and n-1, where n must be an integer larger 0. Random is not part of the Scheme standard
 * `max`
 * `min`
 * `gcd`
