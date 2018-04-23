@@ -4,10 +4,13 @@ Adapted from the _Revised Report on the Algorithmic Language Scheme_
 
 ### Special Symbols
 
-#### Boolean
+#### Booleans
+Boolean constants evaluate to themselves, so they do not need to be quoted in programs.
 
-* `#f` is **false**, everything else is true _in an expression_
 * `#t` is true
+* `#f` is the only value that counts as **false** _in a conditional expression_. All other Scheme values, including `#t`, count as true.
+
+Unlike some other Lisp dialects, Scheme distinguishes `#f` and the empty list `'()` from each other.
 
 #### Integer
 Integers are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, Change the ABAP Code Definition to use type `int8` in include `YY_LIB_LISP`
