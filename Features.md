@@ -23,14 +23,14 @@ Reals are mapped to the `decfloaf34` type.
       TYPES tv_real TYPE decfloat34.
 
 #### Rational
-Example of rational numbers:
+Fractions with a _numerator_ and a _denominator_, both integer values. Example of rational numbers:
 
     1/3
     (+ 3/5 0.4)
 
 #### Special Symbols
 
-* `nil` is supported as the empty list **`'()`** for compatibility, but it is NOT true #t is Scheme.
+* `nil` is supported as the empty list **`'()`** for compatibility, it is not a false value is Scheme.
 * `eof-object`
 
 #### Definition
