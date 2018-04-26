@@ -102,7 +102,7 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
     (define c '(1 2 3 4))
     => c
     (set-cdr! (cddr c) c)
-    => nil
+    => '()
     c
     => #0 = ( 1 2 3 . #0# )
 
