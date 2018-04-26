@@ -295,6 +295,22 @@ or
     => ( a b c d e f )
 
 ### Sample Code
+
+### FizzBuzz
+
+      (define nums (iota 100 1))
+      
+      (define transformed
+        (map (lambda (n)
+              (cond ((= (remainder n 15) 0) "FizzBuzz")
+                    ((= (remainder n 5) 0) "Buzz")
+                    ((= (remainder n 3) 0) "Fizz")
+                    (else n)))
+            nums))
+      
+      (for-each (lambda (n) (display n) (newline))
+                transformed)
+
 ### Primes
     ;
     ; primes
