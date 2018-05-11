@@ -78,6 +78,9 @@ It is an error for a `<variable_i>` to appear more than once in `<formals>`.
       ((lambda (x y . z) z) 
         3 4 5 6)             => (5 6) 
 
+* `(case-lambda <clause> ...)` A case-lambda expression evaluates to a procedure that accepts a variable number of arguments and is lexically scoped in the same manner as a procedure resulting from a lambda expression. 
+
+When the procedure is called, the first `<clause>` for which the arguments agree with `<formals>` is selected, where agreement is speciﬁed as for the `<formals>` of a lambda expression. The variables of `<formals>` are bound to fresh locations, the values of the arguments are stored in those locations, the `<body>` is evaluated in the extended environment, and the results of `<body>` are returned as the results of the procedure call. 
 
 #### Syntactic extension
 
