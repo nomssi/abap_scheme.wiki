@@ -244,7 +244,14 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 
 * `(make-vector k)` returns a newly allocated vector of k elements.
 * `(make-vector k fill)` if a second argument is given, then each element is initialized to fill. Otherwise the initial contents of each element is unspeciﬁed.
-* `(vector-fill! obj init)`
+* `(vector-fill! vector fill)` or `(vector-fill! vector fill start)` or `(vector-fill! vector fill start end)` 
+The `vector-fill!` procedure stores `fill` in the elements of `vector` between `start` and `end`.
+
+      (define a (vector 1 2 3 4 5))
+      (vector-fill! a 'smash 2 4)
+      a
+      => #(1 2 smash smash 5)
+
 * `(vector obj ...)` returns a newly allocated vector whose elements contain the given arguments. It is analogous to list.
 
       (vector 'a 'b 'c) => #(a b c)
