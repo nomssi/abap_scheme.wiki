@@ -3,8 +3,8 @@
 
 
     (define (show . args)
-    (display args)
-    (newline))
+      (display args)
+      (newline))
 
     (define (range lower upper)
     (if (< lower upper)
