@@ -22,7 +22,6 @@
 
 
     ; Added for ABAP Scheme
-    (define (caddr x) (car (cddr x)))
     (define (atom? x)
         (and (not (pair? x)) (not (null? x))))
 
@@ -325,7 +324,7 @@
     (define (logarithm? x)
     (if (not (atom? x)) (eq? (func x) 'log) #f))
 
-    (define (ffunc x) (car x))
+    (define (ffunc x) (if (pair? x) (car x) x))
 
     (define (fop x) (cadr x))
 
