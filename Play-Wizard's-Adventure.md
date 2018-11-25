@@ -22,10 +22,7 @@ Adapted from Chapter 5 of [Land of Lisp](http://landoflisp.com/) by Conrad Barsk
 
 
 ### Game Logic
-
-    ;; missing CxR library function used
-    (define (caddr x) (car (cddr x)))
-    
+   
     ;; filter - memory efficient
     (define (filter pred lst)
     (reverse (filter-help pred lst '())))
