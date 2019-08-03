@@ -3,19 +3,19 @@ Code from various sources that works directly with the interpreter:
 ### Data Types
 #### Boolean
 In logical expressions, everything except `#f` is true
-
+```Scheme
     #f is false
     #t is true
-
+```
 #### Symbols
 like global field-symbols in ABAP
-
+```Scheme
     (define pi 3.1415926535897932384626433832795)
     ;; alternative definition of pi: (define pi (* 4 (atan 1.0)))
 
     (define a 1)
     (define b 2)
-
+```
 Evaluate a symbol
 
      a
@@ -31,10 +31,10 @@ Fewer restrictions on symbol's name
     => #t
 
 Assignment
-    
+```Scheme    
     (define game-over #f)
     (set! game-over #t)
-
+```
 #### Characters and Strings
 
 A single character can be specified as
@@ -42,11 +42,11 @@ A single character can be specified as
    #\a
 
 A string is a group of characters enclosed in double quotation marks.
-
+```Scheme
     ;; valid string: "I am a string"
     (display "Hello World")
     => Hello World
-
+```
 #### Numbers
 
 ABAP Scheme _currently_ supports integer, rational and real numbers. Integers and rationals are _exact_ (integer), everything else is _inexact_.
@@ -78,7 +78,7 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
     => ( a b )
 
 Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
-
+```Scheme
     (length (list "hop" "skip" "jump"))        ; count the elements
     ==> 3
 
@@ -96,16 +96,16 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
 
     (member "fall" (list "hop" "skip" "jump")) ; check for an element
     ==> #f
-
+```
 #### Circular List
-
+```Scheme
     (define c '(1 2 3 4))
     => c
     (set-cdr! (cddr c) c)
     => '()
     c
     => #0 = ( 1 2 3 . #0# )
-
+```
 #### Vector
     (vector 'a 'b)
     => #( a b )
