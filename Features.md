@@ -12,17 +12,23 @@ Boolean constants evaluate to themselves, so they do not need to be quoted in pr
 
 Unlike some other Lisp dialects, Scheme distinguishes `#f` and the empty list `'()` from each other.
 
-#### Integer
+#### Numerical Tower
+
+##### Exactness
+Numbers can be **exact** or **inexact**.
+Inexact numbers are output either with a decimal or with the prefix #i
+
+##### Integer
 Integers are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, Change the ABAP Code Definition to use type `int8` in include `YY_LIB_LISP`
 
       TYPES tv_int TYPE i.            " integer data type, use int8 if available
 
-#### Real
+##### Real
 Reals are mapped to the `decfloaf34` type.
 
       TYPES tv_real TYPE decfloat34.
 
-#### Rational
+##### Rational
 Fractions with a _numerator_ and a _denominator_, both integer values. Example of rational numbers:
 
     1/3
@@ -267,6 +273,8 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 
 * `(vector-set! vector k obj)`
 * `(vector->list vector start end)`  returns a newly allocated list of the objects contained in the elements of vector between start and end. Order is preserved. `Start` (inclusive) and `End` (exclusive) are optional
+
+### Bytevectors
 
 ### Chars
 
