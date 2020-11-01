@@ -39,13 +39,13 @@
     (fold-left + 0 (list 1 2 3))
     => 6 
     (fold-right / 1 (list 1 2 3))
-    => 1.5
+    => 3/2
     (fold-left / 1 (list 1 2 3))
-    => 0.1666
-    (fold-right list nil (list 1 2 3))
-    => ?
-    (fold-left list nil (list 1 2 3))
-    => ?
+    => 1/6
+    (fold-right list '() (list 1 2 3))
+    =>  ( 1 ( 2 ( 3 '() ) ) )
+    (fold-left list '() (list 1 2 3))
+    =>  ( ( ( '() 1 ) 2 ) 3 )
 ## Map
     (define (my-map f lst)
       (if (null? lst)
@@ -66,7 +66,7 @@
         (+ (fib (- n 1.))
            (fib (- n 2.)))))
 
-    (fib 3) = (fib 2) + (fib 1) = (fib 1) + (fib 0) + 1 = 1 + 0 + 1 => 2
+    (fib 3) = (fib 2) + (fib 1) = (fib 1) + (fib 0) + 1 = 1 + 0 + 1 => 2.0
 
     (fib 35) time out
 
