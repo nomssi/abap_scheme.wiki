@@ -2,6 +2,12 @@
 
 Source: https://srfi.schemers.org/srfi-1/srfi-1.html
 
+First define some non-standard logic
+
+	(define (check-arg pred val caller)
+	  (let lp ((val val))
+	    (if (pred val) val (lp (error "Bad argument" val pred caller)))))
+
 Parts of the library will not execute yet in ABAP Scheme (call/cc)
 
 	;;; SRFI-1 list-processing library 			-*- Scheme -*-
