@@ -49,14 +49,14 @@ A string is a group of characters enclosed in double quotation marks.
 ```
 #### Numbers
 
-ABAP Scheme _currently_ supports integer, rational and real numbers. Integers and rationals are _exact_ (integer), everything else is _inexact_.
+ABAP Scheme _currently_ supports integer, rational and real numbers. Inexact numbers are displayed with either the prefix #i, the decimal point or in exponential form.
 
 LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
 
     (+ 1 2)
     => 3
     (+ 1 'foo)
-    => Eval: foo is not a number [+]
+    => Eval: foo is not a number in [+]
 
     ; Rational  
     (+ 2/5 10/6)
@@ -66,23 +66,24 @@ LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(
     (+ (* (/ 9 5) 60) 32)
     => 140
     
-    ; infix 2 * cos( 0 ) * ( 4 + 6 )
+    ; infix 2 * cos( 0 ) * ( 4 + 6 ) - result is inexact
     (* 2 (cos 0) (+ 4 6))
-    => 20
+    => 20.0
 
     (+ 3 (* 4 5))
     => 23
 
 #### List
+    ; assumes we have defined a and b as symbols above
     (list a b)
-    => ( a b )
+    => ( 1 2 )
 
 Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
 ```Scheme
     (length (list "hop" "skip" "jump"))        ; count the elements
     ==> 3
 
-    (list-ref (list "hop" "skip" "jump") 0)    ; extract by position
+    (list-ref (list "hop" "skip" "jump") 0)    ; extract by position. Index starts with 0
     ==> "hop"
 
     (list-ref (list "hop" "skip" "jump") 1)
@@ -117,7 +118,9 @@ Examples from the [Racket Guide](https://docs.racket-lang.org/guide/):
     ;; ... body ... )
     (define (f n)
               (+ n 10) )
-      (f 5)
+    => f 
+    (f 5)
+    => 15 
 
     ;; the quote function - the argument is NOT evaluated
     ;; it is kept as a LIST of argument
@@ -175,14 +178,14 @@ surround the entire list of declarations with matching parentheses or brackets
 
     (let ((x 2))
      (let ((x 3) (y x))
-      y)
+      y))
     => 2
 
 `let*` binds in sequence, referencing previously bound local variables
 
     (let ((x 2))
      (let* ((x 3) (y x))
-      y)
+      y))
     => 3
 
     (let* ((a 5)
@@ -199,7 +202,7 @@ surround the entire list of declarations with matching parentheses or brackets
     ;; degree amount into Fahrenheit.
     ;;
     (define (celsius->fahrenheit celsius)
-    (+ (* 1.8 celsius) 32)
+    (+ (* 1.8 celsius) 32))
 
 #### Lap year check
 
@@ -370,6 +373,12 @@ now test
 
     (quadratic-formula 2 -4 -6)
     => ( 3 . -1 )
+
+if you have been using the sqrt approximation above, you will get something like
+
+    => ( 3.001286994470244717463540664936568 . -1.001286994470244717463540664936566 )
+
+instead.
 
 ### Guess my Number
     ;----------------------------------------------------------
