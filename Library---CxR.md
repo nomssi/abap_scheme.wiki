@@ -4,14 +4,14 @@ The (scheme cxr) library exports twenty-four procedures which are the compositio
 
     (define caddar (lambda (x) (car (cdr (cdr (car x)))))).
 
-The procedures `car` and `cdr` themselves and the four twolevel compositions are included in the base library. 
+The procedures `car` and `cdr` themselves and the two-level, three-level and four-level compositions are included in the base library. 
 
     (caar x)   ->    (car (car x))
     (cadr x)   ->    (car (cdr x))
     (cdar x)   ->    (cdr (car x))
     (cddr x)   ->    (cdr (cdr x))
 
-### Source Code
+### The higher level composition could have been implemented in Scheme Source Code
     ; CxR Library
     (define (caar x) (car (car x )))
     (define (cadr x) (car (cdr x )))
