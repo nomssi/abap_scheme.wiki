@@ -1,4 +1,5 @@
         ;;; NQUEENS -- Compute number of solutions to 8-queens problem.
+;; http://wiki.call-cc.org/chicken-compilation-process
 
         (define (nqueens n)
 
