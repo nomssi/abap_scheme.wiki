@@ -16,10 +16,10 @@ Unlike some other Lisp dialects, Scheme distinguishes `#f` and the empty list `'
 
 ##### Exactness
 Numbers can be **exact** or **inexact**.
-Inexact numbers are output either with a decimal or with the prefix #i
+Inexact numbers are output with a decimal, with an exponential sign like 1e+10 or with the prefix #i
 
 ##### Integer
-Integers are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, Change the ABAP Code Definition to use type `int8` in include `YY_LIB_LISP`
+Integers like 1 or -4 or 3.0 (inexact) are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, Change the ABAP Code Definition to use type `int8` in include `YY_LIB_LISP`
 
       TYPES tv_int TYPE i.            " integer data type, use int8 if available
 
@@ -172,7 +172,7 @@ enclosing the `set!` expression or else globally. The result of the `set!` expre
 
 #### Delayed evaluation
 
-* not implemented yet
+* `delay` and `force` not implemented yet
 
 ### Native Functions
 * `read`
@@ -275,6 +275,29 @@ The arguments to `for-each` are like the arguments to `map`, but `for-each` call
 * `(vector->list vector start end)`  returns a newly allocated list of the objects contained in the elements of vector between start and end. Order is preserved. `Start` (inclusive) and `End` (exclusive) are optional
 
 ### Bytevectors
+
+Bytevectors represent blocks of binary data. They are fixed-length sequences of bytes, where a _byte_ is an exact integer in the range from 0 to 255 inclusive. A bytevector is typically more space-efficient than a vector containing the same values.
+
+The length of a bytevector is the number of elements that it contains. This number is a non-negative integer that is fixed when the bytevector is created. The valid indexes of a bytevector are the exact non-negative integers less than the length of the bytevector, starting at index zero as with
+vectors.
+
+Bytevectors are written using the notation _#u8(byte ... )_. For example, a bytevector of length 3 containing the byte 0 in element 0, the byte 10 in element 1, and the byte 5 in element 2 can be written as follows:
+
+     #u8(0 10 5)
+
+Bytevector constants are self-evaluating, so they do not need to be quoted in programs.
+
+* `bytevector?`
+* `make-bytevector`
+* `bytevector`
+* `bytevector-length`
+* `bytevector-u8-ref`
+* `bytevector-u8-set!`
+* `bytevector-copy`
+* `bytevector-copy!`
+* `bytevector-append`
+* `utf8->string`
+* `string->utf8`
 
 ### Chars
 
