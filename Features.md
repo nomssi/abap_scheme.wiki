@@ -14,12 +14,25 @@ Unlike some other Lisp dialects, Scheme distinguishes `#f` and the empty list `'
 
 #### Numerical Tower
 
+Scheme numbers are treated as abstract data, as indepent of their representation as possible. The available types _number, complex, real, rational_, and _integer_ are arranged into a tower of subtypes in which each level is a subset of the level above it:
+
+* number
+* complex number e.g 2+i
+* real number, e.g 3.01, 
+* rational number, e.g 1/4 or 0.25
+* integer, e.g. 4, #xFF or 254
+
+For example, 3 is an integer. Therefore 3 is also a rational, a real, and a complex number. The predicates _number?, complex?, real?, rational?_, and _integer?_ can be used to determine the type of a given number. Note there is no simple relationship between a number's type and its representation inside. For example 3.0 or 3 could an integer while 3 can denote a real (that is also an integer).
+
 ##### Exactness
 Numbers can be **exact** or **inexact**.
 Inexact numbers are output with a decimal, with an exponential sign like 1e+10 or with the prefix #i
 
+##### Radix
+Numbers can be represented as binary, octal, decimal or hexadecimal.i
+
 ##### Integer
-Integers like 1 or -4 or 3.0 (inexact) are mapped to ABAP type `i`.  If you are on a newer Netweaver stack, Change the ABAP Code Definition to use type `int8` in include `YY_LIB_LISP`
+Integers like 1 or -4 or 3.0 (inexact) are mapped to ABAP type tv_int `i`.  Change this custom type to `int8` in include `YY_LIB_LISP` if available.
 
       TYPES tv_int TYPE i.            " integer data type, use int8 if available
 
@@ -28,11 +41,16 @@ Reals are mapped to the `decfloaf34` type.
 
       TYPES tv_real TYPE decfloat34.
 
+They are some special real number +inf.0 (positive infinity), -inf.0, +nan.0 (Not a Number) and -nan.0.
+
 ##### Rational
 Fractions with a _numerator_ and a _denominator_, both integer values. Example of rational numbers:
 
     1/3
     (+ 3/5 0.4)
+
+##### Complex
+Fractions with 
 
 #### Special Symbols
 
