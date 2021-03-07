@@ -11,7 +11,7 @@ In logical expressions, everything except `#f` is true
 like global field-symbols in ABAP
 ```Scheme
     (define pi 3.1415926535897932384626433832795)
-    ;; alternative definition of pi: (define pi (* 4 (atan 1.0)))
+    ;; alternative definition of pi: (define pi (atan 0))
 
     (define a 1)
     (define b 2)
