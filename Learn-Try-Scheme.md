@@ -2,15 +2,15 @@ Code from various sources that works directly with the interpreter:
 
 ### Data Types
 #### Boolean
-The standard boolean object are
+The standard objects are
 ```Scheme
-    #f is false
-    #t is true
+    #f for false
+    #t for true
 ```
 but in logical expressions (`if`, `cond`, `and`, `or`, `when`, `unless`, `do`), all values except `#f` are treated as true.
 
 #### Symbols
-like global field-symbols in ABAP
+A symbol is like an ABAP global field-symbols of type ANY
 ```Scheme
     (define pi 3.1415926535897932384626433832795)
     ;; alternative definition of pi: (define pi (atan 0))
@@ -25,7 +25,7 @@ Evaluate a symbol
      x
      => Eval: Symbol x is unbound
 
-Fewer restrictions on symbol's name
+There are fewer restrictions on a symbol's name 
 
     (define ! not)
     => !
