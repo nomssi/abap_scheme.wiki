@@ -31,10 +31,10 @@ Fewer restrictions on symbol's name
     => #t
     
     ; multiple dots as an identifier
-    (define ... "connect the dot")
+    (define ... "three dots")
     => ...
     ...
-    => "connect the dot"
+    => "three dots"
 
 Assignment
 ```Scheme    
