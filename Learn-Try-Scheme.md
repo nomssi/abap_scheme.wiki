@@ -2,11 +2,13 @@ Code from various sources that works directly with the interpreter:
 
 ### Data Types
 #### Boolean
-In logical expressions, everything except `#f` is true
+The standard boolean object are
 ```Scheme
     #f is false
     #t is true
 ```
+but in logical expressions (`if`, `cond`, `and`, `or`, `when`, `unless`, `do`), all values except `#f` are treated as true.
+
 #### Symbols
 like global field-symbols in ABAP
 ```Scheme
