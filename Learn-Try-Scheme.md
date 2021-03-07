@@ -29,6 +29,12 @@ Fewer restrictions on symbol's name
     => !
     (! #f)
     => #t
+    
+    ; multiple dots as an identifier
+    (define ... "connect the dot")
+    => ...
+    ...
+    => "connect the dot"
 
 Assignment
 ```Scheme    
