@@ -53,11 +53,11 @@ A string is a group of characters enclosed in double quotation marks.
     (display "Hello World")
     => Hello World
 ```
-#### Numbers
+#### Numerical Tower
 
-ABAP Scheme _currently_ supports integer, rational and real numbers. Inexact numbers are displayed with either the prefix #i, the decimal point or in exponential form.
+ABAP Scheme supports integer, rational and real and complex numbers. If a number is exact, then all representation refers to the same number so 1.0, 1, 1/1 and 1+0i are alle representation an integer. Inexact numbers are displayed with either the prefix #i, the decimal point or in exponential form.
 
-LISP uses prefix notation. Expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
+LISP uses prefix notation. The ABAP expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
 
     (+ 1 2)
     => 3
