@@ -72,9 +72,9 @@ LISP uses prefix notation. The ABAP expression `a * ( b + c ) / d` will be writt
     (+ (* (/ 9 5) 60) 32)
     => 140
     
-    ; infix 2 * cos( 0 ) * ( 4 + 6 ) - result is inexact
+    ; infix 2 * cos( 0 ) * ( 4 + 6 )
     (* 2 (cos 0) (+ 4 6))
-    => 20.0
+    => 20
 
     (+ 3 (* 4 5))
     => 23
