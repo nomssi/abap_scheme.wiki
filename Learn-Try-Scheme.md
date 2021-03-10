@@ -57,7 +57,14 @@ A string is a group of characters enclosed in double quotation marks.
 ```
 #### Numerical Tower
 
-ABAP Scheme supports integer, rational and real and complex numbers. If a number is exact, then all representation refers to the same number so 1.0, 1, 1/1 and 1+0i are alle representation an integer. Inexact numbers are displayed with either the prefix #i, the decimal point or in exponential form.
+ABAP Scheme number is either and _exact_ or _inexact_
+* integer 1, 1.0, 1e10, 
+* rational 4/5, -1/3, 0.25, 1/1
+* real 3.141492, -1.344e+23, #inf.0, +nan.0 1.6f0
+* or complex 0+4i, 20.0-0.0i, 
+number. Inexact numbers are printed with decimal point or exponent specifier or the prefix #i.
+If a number is exact, then all representation refers to the same number. e.g. #e1.0, 1, 1/1 and 1+0i all represent the same integer. 
+
 
 LISP uses prefix notation. The ABAP expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
 
