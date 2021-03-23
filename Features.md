@@ -14,7 +14,7 @@ Unlike some other Lisp dialects, Scheme distinguishes `#f` and the empty list `'
 
 #### Numerical Tower
 
-Scheme numbers are treated as abstract data, as indepent of their representation as possible. The available types _number, complex, real, rational_, and _integer_ are arranged into a tower of subtypes in which each level is a subset of the level above it:
+Scheme numbers are treated as abstract data, as independent of their representation as possible. The available types _number, complex, real, rational_, and _integer_ are arranged into a tower of sub-types in which each level is a subset of the level above it:
 
 * number
 * complex number e.g 2+i
@@ -185,7 +185,7 @@ If expression `<test>` evaluates to a true value, the expressions are evaluated 
 
 #### Assignment
 
-* `(set! <variable> <expression>)` assigment. `<Expression>` is evaluated, and the resulting value is stored in the location to which `<variable>` is bound. It is an error if `<variable>` is not bound either in some region
+* `(set! <variable> <expression>)` assignment. `<Expression>` is evaluated, and the resulting value is stored in the location to which `<variable>` is bound. It is an error if `<variable>` is not bound either in some region
 enclosing the `set!` expression or else globally. The result of the `set!` expression is unspecified.
 
 #### Delayed evaluation
@@ -196,7 +196,7 @@ enclosing the `set!` expression or else globally. The result of the `set!` expre
 * `read`
 * `newline`
 * `display`
-* `write` (WiP)
+* `write` 
 
 * `not`
 
@@ -427,7 +427,7 @@ Even if its arguments are circular data structures, `equal?` must always termina
       (string->number "100")    ; => 100
       (string->number "1e2") ; => 100.0 
 
-* `(string->number string radix)` (WiP)
+* `(string->number string radix)`
 Returns a number of the maximally precise representation expressed by the given string. It is an error if radix is not 2, 8, 10, or 16. 
 
       (string->number "100" 16) ; => 256
