@@ -57,14 +57,30 @@ A string is a group of characters enclosed in double quotation marks.
 ```
 #### Numbers
 
-a Scheme number is either and _exact_ or _inexact_
-* integer 1, 1.0, 1e10, 
-* rational 4/5, -1/3, 0.25, 1/1
-* real 3.141492, -1.344e+23, #inf.0, +nan.0 1.6f0 or
-* complex 0+4i, 20.0-0.0i with a _real part_ and an _imaginary part_, where _i_ is the square root of -1.
-Each category includes the one that follows it, so each integer is a rational, each rational is a real and each real is a complex (Numerical Tower). Inexact numbers can either be exactly represented or they are inexact and then printed with decimal point or exponent specifier or the prefix #i.
-If a number is exact, then all representations refers to the same number. e.g. #e1.0, 1, 1/1 and 1+0i represents the same integer. 
+###### Numerical Types
 
+Numbers are arranged into a tower of subtypes in which each level is a subset of the level above it:
+* number
+* complex number 0+4i, 20.0-0.0i with a _real part_ and an _imaginary part_, where _i_ is the square root of -1.
+* real number 3.141492, -1.344e+23, #inf.0, +nan.0 1.6f0
+* rational number 4/5, -1/3, 0.25, 1/1
+* integer 1, 1.0, 1e10
+For example, 3 is an integer. Therefore 3 is also a rational, a real, and a complex number.
+
+###### Exactness
+
+Scheme number is _exact_ if it was written as an exact constant or was derived from exact numbers using only exact operations. A number is _inexact_ if it was written as an inexact constant, if it was derived using inexact ingredients, or if it was derived using inexact operations. Thus inexactness is a contagious property of a number. 
+An exact complex number has an exact real part and an exact imaginary part; all other complex numbers are inexact complex numbers.
+
+###### Syntax of numerical constants
+
+Note that case is not signicant in numerical constants. A number can be written in binary, octal, decimal, or hexadecimal by the use of a radix prefix. The radix prefixes are _#b_ (binary), _#o_ (octal), _#d_ (decimal), and _#x_ (hexadecimal). With no radix prefix, a number is assumed to be expressed in decimal.
+
+A numerical constant can be specified to be either exact by prefix _#e_ or to be inexact by prefix _#i_. An exactness prefix can appear before or after any radix prefix that is used. If the written representation of a number has no exactness prefix, the constant is inexact if it contains a decimal point or an exponent. Otherwise, it is exact.
+
+The exponent marker is _e_, but can be replaced by _s_, _f_, _d_ or _l_ (short, single, double, long) for compatibility with other Schemes, although the indicated precision is not used.
+
+###### Numerical Operations
 
 LISP uses prefix notation. The ABAP expression `a * ( b + c ) / d` will be written as  `(/ (* a (+ b c) ) d)`
 
