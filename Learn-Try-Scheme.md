@@ -13,7 +13,7 @@ but in logical expressions (`if`, `cond`, `and`, `or`, `when`, `unless`, `do`), 
 A symbol is like an ABAP global field-symbols of type ANY
 ```Scheme
     (define pi 3.1415926535897932384626433832795)
-    ;; alternative definition of pi: (define pi (atan 0))
+    ;; alternative definition of pi: (define pi (* 4 (atan 1)))
 
     (define a 1)
     (define b 2)
